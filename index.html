@@ -57,7 +57,6 @@
 <meta name="vocab-app-release" content="vc-app-r2"/>
 <style id="vocab-app-ready">:root{--vc-safe-top:env(safe-area-inset-top,0px);--vc-safe-right:env(safe-area-inset-right,0px);--vc-safe-bottom:env(safe-area-inset-bottom,0px);--vc-safe-left:env(safe-area-inset-left,0px)}.vc-refined.vc-neon:not(.vc-touring) #appHeader{padding-top:calc(12px + var(--vc-safe-top));padding-left:max(16px,var(--vc-safe-left));padding-right:max(16px,var(--vc-safe-right))}.vc-refined.vc-neon:not(.vc-touring) #mainContent{padding-left:max(12px,var(--vc-safe-left));padding-right:max(12px,var(--vc-safe-right))}.vc-refined.vc-neon .vc-footer{padding-bottom:calc(18px + var(--vc-safe-bottom))}.vc-refined.vc-neon:not(.vc-touring) :is(#wrongBookDialog,#settingsDialog,#leaveConfirmDialog){max-height:calc(100dvh - var(--vc-safe-top) - var(--vc-safe-bottom) - 28px);max-width:calc(100vw - var(--vc-safe-left) - var(--vc-safe-right) - 24px)}.vc-refined #appInstallHelp{margin:18px 0;border-top:1px solid var(--vd-line);padding-top:16px;font-size:13px;line-height:1.7}.vc-refined #appInstallHelp>summary{min-height:44px;display:list-item;align-content:center;cursor:pointer;color:#99e7ff;font-weight:700}.vc-refined #appInstallHelp p{margin:8px 0 12px;font-size:13px;color:var(--vd-muted);line-height:1.8}.vc-refined #appInstallHelp #appDisplayStatus{color:#c8e9fa;font-weight:600}.vc-refined #appInstallHelp a{display:inline-flex;min-height:44px;align-items:center;color:#99e7ff;text-decoration:underline;text-underline-offset:4px;margin-right:12px}.vc-refined #appInstallBtn{min-height:44px;padding:10px 18px;border:1px solid #83d9ef;border-radius:10px;background:#154460;color:#effbff;font-size:14px;font-weight:700;cursor:pointer;margin:4px 0 10px}.vc-refined #appInstallBtn:disabled{opacity:.6;cursor:wait}.vc-refined #appInstallHelp [hidden]{display:none!important}.vc-refined #appInstallHelp :is(button,a,summary):focus-visible{outline:3px solid #ffd482;outline-offset:4px}@media(max-width:800px){}@media(min-width:801px){.vc-refined.vc-neon:not(.vc-touring) #mainContent{padding-left:max(24px,var(--vc-safe-left));padding-right:max(24px,var(--vc-safe-right))}}@media(display-mode:standalone){html{background:#060b20}.vc-refined.vc-neon{min-height:100dvh}.vc-refined #appInstallBtn{display:none!important}}</style>
 <style id="battle-music-style">.vc-refined .vc-battle-music-settings{margin:18px 0 22px;padding:18px 0;border-top:1px solid var(--vd-line);border-bottom:1px solid var(--vd-line)}.vc-refined .vc-battle-music-settings h4{font-size:15px;margin:0 0 6px;font-weight:700}.vc-refined .vc-music-volume{display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 12px;margin-top:15px}.vc-refined .vc-music-volume label{margin:0;font-size:13px}.vc-refined .vc-music-volume output{font-size:13px;font-variant-numeric:tabular-nums;color:var(--vd-cyan)}.vc-refined .vc-music-volume input[type=range]{grid-column:1/-1;appearance:auto;-webkit-appearance:auto;width:100%;height:44px;min-height:44px;padding:0;margin:0;background:transparent;border:0;accent-color:var(--vd-cyan);cursor:pointer}.vc-refined #battleMusicStatus{font-size:12px;line-height:1.6;margin:5px 0 0;color:var(--vd-muted)}.vc-refined .vc-music-credits{margin:12px 0 0;font-size:12px}.vc-refined .vc-music-credits ol{padding-left:20px;margin:10px 0}.vc-refined .vc-music-credits a{color:var(--vd-cyan);text-decoration:underline;text-underline-offset:3px}.vc-refined .vc-music-credits p{margin:10px 0;font-size:12px;line-height:1.7}</style><style id="vocab-splash-style">#vocabSplash[hidden]{display:none!important}html[data-vc-splash="active"] body{overflow:hidden!important}#vocabSplash{position:fixed;inset:0;z-index:220;box-sizing:border-box;display:grid;place-items:center;min-height:100vh;min-height:100dvh;padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));background:#060b20;color:#f3f6fa;isolation:isolate;overflow:hidden;opacity:1;transition:opacity 160ms ease-out}#vocabSplash[data-exit="true"]{opacity:0}#vocabSplash .vc-splash-stage{position:relative;display:flex;flex-direction:column;align-items:center;width:min(100%,380px);text-align:center;gap:0;transform:translateY(-8px)}#vocabSplash .vc-splash-emblem{position:relative;width:104px;height:104px;margin-bottom:26px;border-radius:25px;animation:vc-splash-emerge 420ms cubic-bezier(.16,.82,.25,1) both}#vocabSplash .vc-splash-emblem:before{content:"";position:absolute;inset:15px;border-radius:50%;background:linear-gradient(120deg,#56dfff66,#ee669166);filter:blur(22px);opacity:.45}#vocabSplash .vc-splash-emblem img{position:relative;display:block;width:100%;height:100%;object-fit:contain;border-radius:24px}#vocabSplash .vc-splash-fallback{position:absolute;inset:0;place-items:center;border:1px solid #6bdce966;border-radius:25px;background:#0c1632;color:#80e8f4;font:800 40px/1 system-ui,sans-serif;display:none}#vocabSplash[data-icon-error="true"] .vc-splash-emblem img{visibility:hidden}#vocabSplash[data-icon-error="true"] .vc-splash-fallback{display:grid}#vocabSplash .vc-splash-name{font-family:var(--vd-display,'Segoe UI',sans-serif);font-size:clamp(26px,7vw,34px);font-weight:800;line-height:1.15;letter-spacing:.035em;white-space:nowrap;margin:0;animation:vc-splash-title 280ms 70ms ease-out both}#vocabSplash .vc-splash-name span:first-child{color:#8fe5ff}#vocabSplash .vc-splash-name span:last-child{color:#ffacc8}#vocabSplash .vc-splash-tagline{font-family:var(--vd-body,'Microsoft JhengHei',sans-serif);margin:13px 0 0;font-size:14px;font-weight:400;letter-spacing:.02em;line-height:1.7;color:#b5c2da;animation:vc-splash-title 280ms 100ms ease-out both}#vocabSplash .vc-splash-lines{display:flex;justify-content:center;gap:5px;margin-top:29px;width:104px;height:3px;overflow:visible}#vocabSplash .vc-splash-lines i{width:44px;height:2px;border-radius:2px;background:#77deef;animation:vc-splash-left 420ms 60ms cubic-bezier(.2,.65,.3,1) both}#vocabSplash .vc-splash-lines i:last-child{background:#f090b6;animation-name:vc-splash-right}#vocabSplash .vc-splash-status{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important}#vocabSplash .vc-splash-skip{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;padding:10px 14px;border:0;border-radius:10px;background:transparent;background-image:none;box-shadow:none;color:#aabbd7;font-family:var(--vd-body,system-ui,sans-serif);font-size:13px;font-weight:500;line-height:1.5;cursor:pointer;transform:none;text-shadow:none}#vocabSplash .vc-splash-skip:hover{color:#f3f6fa;background:#142039}#vocabSplash .vc-splash-skip:focus-visible{outline:2px solid #8fe5ff;outline-offset:2px}#vocabSplash[data-motion="reduce"],#vocabSplash[data-motion="reduce"] *{animation:none!important;transition:none!important}@keyframes vc-splash-emerge{from{opacity:0;transform:translateY(7px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes vc-splash-title{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@keyframes vc-splash-left{from{opacity:0;transform:translateX(-22px) scaleX(.65)}to{opacity:1;transform:translateX(0) scaleX(1)}}@keyframes vc-splash-right{from{opacity:0;transform:translateX(22px) scaleX(.65)}to{opacity:1;transform:translateX(0) scaleX(1)}}@media(max-width:480px){#vocabSplash .vc-splash-emblem{width:94px;height:94px;margin-bottom:23px}#vocabSplash .vc-splash-tagline{font-size:13px}#vocabSplash .vc-splash-lines{margin-top:25px}}@media(max-height:400px){#vocabSplash .vc-splash-stage{transform:none}#vocabSplash .vc-splash-emblem{width:66px;height:66px;margin-bottom:14px}#vocabSplash .vc-splash-name{font-size:25px}#vocabSplash .vc-splash-tagline{margin-top:8px}#vocabSplash .vc-splash-lines{margin-top:16px}}@media(prefers-reduced-motion:reduce){#vocabSplash,#vocabSplash *{animation:none!important;transition:none!important}}@media(forced-colors:active){#vocabSplash{background:Canvas;color:CanvasText}#vocabSplash .vc-splash-name span,#vocabSplash .vc-splash-tagline,#vocabSplash .vc-splash-skip{color:CanvasText}#vocabSplash .vc-splash-lines i{background:Highlight}#vocabSplash .vc-splash-emblem:before{display:none}}</style>
-<meta name="vocab-reminder-test" content="share-og-test-r1">
 <style id="vocab-engagement-style">.vc-refined #appInstallHelp .vc-engagement-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 10px}.vc-refined #appInstallHelp .vc-engagement-actions button{width:100%;min-height:48px;margin:0;padding:12px 10px;border-radius:12px;font:600 15px/1.4 var(--vd-body);background:#11293e;color:#9ae9ff;border:1px solid #3a718c;cursor:pointer;box-shadow:0 3px 0 #060f24}.vc-refined #appInstallHelp .vc-engagement-actions button:last-child{background:#322915;color:#ffe1a3;border-color:#90774b}.vc-refined #appInstallHelp button:disabled{opacity:.55;cursor:not-allowed}.vc-refined #appInstallHelp .vc-engagement-note{font-size:13px;line-height:1.7;color:#b3bfd6;margin:10px 0}.vc-refined #appInstallManual{margin:14px 0 0;padding-top:12px;border-top:1px solid #283e5e}.vc-refined #appInstallManual summary{font-size:14px;font-weight:600}.vc-refined #vcReminderTests{margin:16px 0 0;border:1px dashed #466589;border-radius:12px;padding:12px}.vc-refined #vcReminderTests[hidden],.vc-refined #appInstallHelp [hidden],#vcEngagementDialog [hidden]{display:none!important}.vc-refined #vcReminderTests p{font-size:13px;line-height:1.7}.vc-refined #vcReminderTests .vc-test-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.vc-refined #vcReminderTests button{min-height:44px;padding:9px 8px;font-size:13px;border-radius:8px;margin:0;border:1px solid #4e6382;background:#17263e;color:#edf3ff;cursor:pointer}.vc-refined #vcReminderTests label{display:block;font-size:13px;margin:12px 0 6px}.vc-refined #vcReminderTests input{width:100%;box-sizing:border-box;font-size:16px;padding:10px;border:1px solid #5b7294;border-radius:8px;background:#090f25;color:#f3f7ff}.vc-refined #vcReminderTests #vcTestSaveURL{margin-top:8px}#vcReminderClock{font-variant-numeric:tabular-nums}.vc-refined #vcEngagementDialog{--vc-promo-accent:#84e4ff;box-sizing:border-box;width:min(448px,calc(100vw - 32px));max-width:448px;max-height:calc(100dvh - 32px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));margin:auto;padding:30px 28px 16px;background:#0c162d;color:#f5f8ff;border:1px solid #375778;border-top:3px solid var(--vc-promo-accent);border-radius:22px;box-shadow:0 18px 75px #02071ed9;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}.vc-refined #vcEngagementDialog:not([open]){display:none}.vc-refined #vcEngagementDialog[data-kind=install]{--vc-promo-accent:#ffdb89;border-color:#7a6845;border-top-color:var(--vc-promo-accent)}#vcEngagementDialog::backdrop{background:rgba(2,7,22,.74)}#vcEngagementDialog .vc-promo-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px}#vcEngagementDialog .vc-promo-symbol{width:48px;height:48px;display:grid;place-items:center;border:1px solid #345778;border-radius:14px;background:#10263b;color:var(--vc-promo-accent)}#vcEngagementDialog[data-kind=install] .vc-promo-symbol{background:#302817;border-color:#74633f}#vcEngagementDialog .vc-promo-symbol svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}#vcEngagementDialog #vcPromoClose{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;margin:-7px -10px 0 0;padding:0;background:transparent;border:0;border-radius:10px;color:#c2cee4;font-size:27px;line-height:1;cursor:pointer;box-shadow:none}#vcEngagementDialog #vcPromoTitle{font:750 25px/1.5 var(--vd-body);letter-spacing:0;text-wrap:balance;margin:0 0 12px;outline:none;color:#f5f8ff}#vcEngagementDialog #vcPromoBody{font:400 16px/1.8 var(--vd-body);margin:0 0 24px;color:#c1cde0;text-align:left}#vcEngagementDialog button{touch-action:manipulation;transition:background .15s,box-shadow .15s}#vcEngagementDialog #vcPromoPrimary{display:block;min-height:50px;width:100%;padding:13px 15px;font:700 16px/1.4 var(--vd-body);color:#062034;background:#88e6ff;border:1px solid #b5efff;border-radius:12px;box-shadow:0 4px 0 #206782;cursor:pointer}#vcEngagementDialog[data-kind=install] #vcPromoPrimary{background:#ffdb89;border-color:#ffeabb;color:#302411;box-shadow:0 4px 0 #816435}#vcEngagementDialog #vcPromoLater{display:block;min-height:44px;width:100%;margin:12px 0 0;padding:10px;background:transparent;border:0;border-radius:10px;color:#b7c5da;font:500 14px/1.5 var(--vd-body);cursor:pointer;box-shadow:none}#vcEngagementDialog #vcPromoPrimary:disabled{opacity:.6;cursor:wait}#vcEngagementDialog :is(button,a,input,textarea,summary):focus-visible,#appInstallHelp :is(button,a,input,summary):focus-visible{outline:2px solid #9fe9ff;outline-offset:3px}#vcEngagementDialog #vcPromoStatus{font:400 14px/1.7 var(--vd-body);margin:16px 0 6px;color:#c7daee;overflow-wrap:anywhere}#vcEngagementDialog #vcPromoStatus:empty{display:none}#vcEngagementDialog .vc-promo-extra{margin:8px 0 20px;color:#c1cde0;font:400 14px/1.7 var(--vd-body)}#vcEngagementDialog .vc-promo-extra p{font-size:14px;line-height:1.7;margin:12px 0;color:inherit}#vcEngagementDialog .vc-promo-extra ol{padding-left:23px;margin:10px 0}#vcEngagementDialog .vc-promo-extra li+li{margin-top:8px}#vcEngagementDialog .vc-promo-extra a{display:inline-block;padding:10px 0;color:#9fe7ff}#vcEngagementDialog #vcShareCopyText{display:block;width:100%;min-height:44px;padding:10px;margin:10px 0 0;background:#152941;border:1px solid #476581;border-radius:10px;color:#ccefff;font:600 14px/1.5 var(--vd-body);cursor:pointer}#vcEngagementDialog .vc-promo-extra label{display:block;margin-bottom:6px;font-size:13px}#vcEngagementDialog .vc-promo-extra input,#vcEngagementDialog .vc-promo-extra textarea{display:block;box-sizing:border-box;width:100%;max-width:100%;font:400 15px/1.7 var(--vd-body);border-radius:8px;border:1px solid #486181;background:#071022;color:#e5effc;padding:9px;overflow-wrap:anywhere}#vcEngagementDialog .vc-promo-extra textarea{min-height:164px;resize:vertical;white-space:pre-wrap}#vcEngagementDialog .vc-promo-extra details{padding:8px 0}#vcEngagementDialog .vc-promo-extra summary{cursor:pointer;color:#abc3df;min-height:32px;font-size:13px}#vcEngagementDialog .vc-backup-note{padding-top:10px;border-top:1px solid #34415a;color:#a9b8cc;font-size:12px;line-height:1.6}@media(hover:hover){#vcEngagementDialog #vcPromoPrimary:hover{filter:brightness(1.07)}#vcEngagementDialog #vcPromoClose:hover,#vcEngagementDialog #vcPromoLater:hover{background:#1a2941;color:white}}@media(max-width:430px){.vc-refined #vcEngagementDialog{padding:24px 21px 12px;width:calc(100vw - 24px);border-radius:19px}#vcEngagementDialog #vcPromoTitle{font-size:22px}#vcEngagementDialog #vcPromoBody{font-size:15px;margin-bottom:20px}.vc-refined #appInstallHelp .vc-engagement-actions{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){#vcEngagementDialog button{transition:none}}</style>
 <style id="vocab-quick-style">.vc-refined #vcQuickPanel{box-sizing:border-box;margin:0 0 24px;padding:20px 24px;border:1px solid #375675;border-top:3px solid #8de4ff;border-radius:18px;background:#0c172d;color:#e7effa;box-shadow:0 9px 26px #02071944;font-family:var(--vd-body)}#vcQuickPanel[hidden],#vcQuickPanel [hidden]{display:none!important}#vcQuickPanel .vc-quick-head{display:flex;align-items:center;justify-content:space-between;gap:12px}#vcQuickPanel .vc-quick-head>div{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}#vcQuickPanel #vcQuickTitle{margin:0;color:#f4f8ff;font-size:18px;font-weight:700;line-height:1.5}#vcQuickPanel .vc-quick-head span,#vcQuickPanel .vc-quick-foot span{font-size:13px;line-height:1.5;color:#b9c8dd}#vcQuickPanel button{min-height:44px;padding:9px 12px;border-radius:10px;border:1px solid #41627e;font:600 14px/1.5 var(--vd-body);color:#dbedff;background:#162d43;cursor:pointer;touch-action:manipulation;transition:background .15s}#vcQuickPanel button:disabled{opacity:.5;cursor:not-allowed}#vcQuickPanel button:focus-visible,#vcQuickPanel input:focus-visible,#vcQuickPanel summary:focus-visible{outline:2px solid #a5eaff;outline-offset:3px}#vcQuickPanel #vcQuickExit{flex-shrink:0;background:transparent;color:#c8d6e8;border:1px solid #3a536c}#vcQuickPanel #vcQuickStatus{margin:14px 0;color:#cfdeef;font-size:15px;line-height:1.7;font-variant-numeric:tabular-nums}#vcQuickPanel .vc-quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}#vcQuickPanel .vc-quick-actions button{min-height:48px;border-color:#a4eaff;background:#8de4ff;color:#072035;font-size:15px;box-shadow:0 3px 0 #286680}#vcQuickPanel .vc-quick-actions button:last-child{background:#ffdb89;border-color:#ffe9b4;color:#322810;box-shadow:0 3px 0 #806438}#vcQuickPanel .vc-quick-foot{margin-top:14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}#vcQuickPanel #vcQuickReplay{background:transparent;color:#b9e7ff}#vcQuickPanel details{margin-top:14px;padding-top:12px;border-top:1px solid #30425d;font-size:14px;line-height:1.7}#vcQuickPanel summary{cursor:pointer;color:#c2d4e9;min-height:32px}#vcQuickPanel #vcQuickInstallStatus{margin:8px 0 12px;color:#b9c9df;font-size:14px;line-height:1.7}#vcQuickPanel label{display:block;color:#d5e2f4;font-size:14px;margin:10px 0 8px}#vcQuickPanel .vc-quick-url{display:flex;gap:8px}#vcQuickPanel input{width:100%;flex:1;min-width:0;box-sizing:border-box;border:1px solid #58718d;border-radius:8px;background:#071023;color:#e6f1ff;padding:10px;font-size:16px}#vcQuickPanel .vc-quick-url button{flex-shrink:0}#vcQuickPanel #vcQuickURLStatus{margin:8px 0 0;font-size:13px;color:#bce4ff;overflow-wrap:anywhere}#vcQuickPanel #vcQuickURLStatus:empty{display:none}@media(hover:hover){#vcQuickPanel button:not(:disabled):hover{filter:brightness(1.08)}}@media(max-width:560px){.vc-refined #vcQuickPanel{padding:16px;margin-bottom:18px;border-radius:14px}#vcQuickPanel .vc-quick-head>div{gap:0;display:block}#vcQuickPanel #vcQuickTitle{font-size:17px}#vcQuickPanel .vc-quick-actions{gap:8px}#vcQuickPanel .vc-quick-actions button{font-size:14px;padding:10px 6px}#vcQuickPanel .vc-quick-foot{gap:8px}#vcQuickPanel .vc-quick-foot span{font-size:12px}}@media(prefers-reduced-motion:reduce){#vcQuickPanel button{transition:none}}</style>
 <style id="vocab-share-copy-style">.vc-refined #vcEngagementDialog[data-kind=share]{width:min(400px,calc(100vw - 24px));max-width:400px;padding:26px 24px 27px;border-radius:20px}#vcEngagementDialog[data-kind=share] .vc-promo-top{height:0;margin:0;position:relative}#vcEngagementDialog[data-kind=share] .vc-promo-symbol{display:none}#vcEngagementDialog[data-kind=share] #vcPromoClose{position:absolute;top:-10px;right:-9px;margin:0}#vcEngagementDialog[data-kind=share] #vcPromoTitle{padding-right:36px;margin:0 0 13px;font:700 24px/1.45 var(--vd-body);white-space:pre-line;text-wrap:balance}#vcEngagementDialog[data-kind=share] #vcPromoBody{display:block;font:400 16px/1.8 var(--vd-body);color:#cbd8ea;margin:0 0 23px;white-space:pre-line;overflow-wrap:break-word;text-align:left}#vcEngagementDialog[data-kind=share] #vcPromoLater{display:none}#vcEngagementDialog #vcShareCopyActions[hidden],#vcEngagementDialog #vcManualCopyBlock[hidden],#vcEngagementDialog #vcPromoInstallHint[hidden]{display:none!important}#vcEngagementDialog[data-kind=share] #vcShareCopyActions{margin:14px 0 0}#vcEngagementDialog[data-kind=share] :is(#vcPromoPrimary,#vcShareCopyText){box-sizing:border-box;width:100%;min-height:56px;margin:0;padding:14px 18px;display:flex;align-items:center;justify-content:center;gap:10px;font:650 17px/1.45 var(--vd-body);border-radius:12px;cursor:pointer;touch-action:manipulation;transition:background .15s,box-shadow .15s,transform .12s}#vcEngagementDialog[data-kind=share] #vcPromoPrimary{background:#88e6ff;color:#062034;border:1px solid #b5efff;box-shadow:0 3px 0 #206782}#vcEngagementDialog[data-kind=share] #vcShareCopyText{background:#132b42;color:#e4f4ff;border:1px solid #5a829e;box-shadow:0 3px 0 #061328}#vcEngagementDialog[data-kind=share] :is(#vcPromoPrimary,#vcShareCopyText) svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}#vcEngagementDialog[data-kind=share] :is(#vcPromoPrimary,#vcShareCopyText):disabled{opacity:.58;cursor:wait;box-shadow:none}#vcEngagementDialog[data-kind=share] :is(#vcPromoPrimary,#vcShareCopyText):focus-visible{outline:2px solid #b2edff;outline-offset:4px}#vcEngagementDialog[data-kind=share] :is(#vcPromoPrimary,#vcShareCopyText):not(:disabled):active{transform:translateY(2px);box-shadow:none}#vcEngagementDialog[data-kind=share] #vcPromoStatus{margin:17px 0 0;font:400 14px/1.7 var(--vd-body);color:#c7daee}#vcEngagementDialog[data-kind=share] #vcPromoStatus:empty{display:none}#vcEngagementDialog #vcManualCopyBlock{margin:18px 0 0}#vcEngagementDialog #vcManualCopyBlock label{display:block;font:400 14px/1.5 var(--vd-body);color:#e1edfc;margin-bottom:8px}#vcEngagementDialog #vcManualCopy{box-sizing:border-box;width:100%;min-height:180px;max-width:100%;padding:12px;color:#eff6ff;background:#081126;border:1px solid #6a839f;border-radius:10px;font:400 16px/1.65 var(--vd-body);white-space:pre-wrap;resize:vertical}#vcEngagementDialog #vcPromoInstallHint{margin:0 0 17px;color:#ccdded;font:400 14px/1.75 var(--vd-body)}#appInstallHelp #vcInstallCapability{font-size:13px;line-height:1.7;margin:10px 0;color:#c8d9ec}#appInstallHelp #vcInstallCapability[data-state=ready]{color:#ade4c5}@media(hover:hover){#vcEngagementDialog[data-kind=share] #vcShareCopyText:not(:disabled):hover{background:#1d3a53}#vcEngagementDialog[data-kind=share] #vcPromoPrimary:not(:disabled):hover{background:#a5edff;filter:none}}@media(max-width:380px){.vc-refined #vcEngagementDialog[data-kind=share]{padding:23px 20px 24px}#vcEngagementDialog[data-kind=share] #vcPromoTitle{font-size:22px;margin-bottom:12px}#vcEngagementDialog[data-kind=share] #vcPromoBody{font-size:15px;margin-bottom:21px}}@media(max-height:380px){.vc-refined #vcEngagementDialog[data-kind=share]{padding-top:20px;padding-bottom:22px}#vcEngagementDialog[data-kind=share] #vcPromoTitle{font-size:22px;line-height:1.35;margin-bottom:10px}#vcEngagementDialog[data-kind=share] #vcPromoBody{font-size:14px;line-height:1.65;margin-bottom:17px}}@media(prefers-reduced-motion:reduce){#vcEngagementDialog[data-kind=share] :is(#vcPromoPrimary,#vcShareCopyText){transition:none}}</style>
@@ -309,6 +308,34 @@
   .vc-refined.vc-neon:not(.vc-touring) #lobbyProgressNumbers strong{font-size:26px;}
 }
 
+</style>
+<style id="vocab-first-match-style">
+#vcFirstMatchDialog{box-sizing:border-box;width:min(460px,calc(100vw - 32px));max-width:460px;max-height:calc(100dvh - 40px);margin:auto;padding:34px 28px 20px;overflow:auto;border:1px solid var(--vd-control,#64778f);border-top:2px solid var(--vd-cyan,#83e7df);border-radius:22px;background:var(--vd-surface,#151f2e);color:var(--vd-text,#f3f6fa);box-shadow:0 24px 80px #02061580;text-align:center;overscroll-behavior:contain;}
+#vcFirstMatchDialog:not([open]){display:none!important}
+#vcFirstMatchDialog[open]{animation:vcFirstAppear .18s ease-out}
+#vcFirstMatchDialog::backdrop{background:rgb(4 9 20 / .72)}
+#vcFirstMatchClose{position:absolute;top:8px;right:8px;width:44px;min-height:44px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--vd-muted,#aab7c9);font-size:26px;line-height:1;cursor:pointer}
+#vcFirstMatchDialog .vc-first-kicker{margin:0 38px 12px;color:var(--vd-cyan,#83e7df);font-size:12px;font-weight:650;letter-spacing:.08em}
+#vcFirstMatchTitle{margin:0 0 12px;font-size:27px;font-weight:750;line-height:1.4;letter-spacing:-.03em;text-wrap:balance}
+#vcFirstMatchTitle:focus{outline:none}
+#vcFirstMatchIntro{margin:0;font-size:16px;line-height:1.7;color:var(--vd-text,#f3f6fa);text-wrap:pretty;overflow-wrap:anywhere}
+#vcFirstMatchBenefit{max-width:28em;margin:14px auto 24px;font-size:14px;line-height:1.8;color:var(--vd-muted,#aab7c9);text-wrap:pretty;overflow-wrap:anywhere}
+
+#vcFirstMatchStart{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:1px solid var(--vd-cyan,#83e7df);border-radius:11px;background:var(--vd-cyan,#83e7df);color:#102729;font-size:16px;font-weight:700;cursor:pointer;padding:12px 16px}
+#vcFirstMatchStart svg{width:18px;height:18px;flex-shrink:0}
+#vcFirstMatchLater{display:block;width:100%;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--vd-muted,#aab7c9);font-size:14px;margin:7px 0 0;padding:8px;cursor:pointer}
+#vcFirstMatchDialog button{transition:background-color .15s,color .15s,transform .12s;touch-action:manipulation}
+#vcFirstMatchStart:hover{background:#a4f0e9}
+#vcFirstMatchClose:hover,#vcFirstMatchLater:hover{color:var(--vd-text,#f3f6fa);background:var(--vd-raised,#1c2939)}
+#vcFirstMatchDialog button:focus-visible{outline:2px solid var(--vd-cyan,#83e7df);outline-offset:3px}
+#vcFirstMatchDialog button:active{transform:translateY(1px)}
+#vcFirstMatchDialog button:disabled{opacity:.55;cursor:wait}
+#vcFirstMatchStatus{font-size:14px;line-height:1.7;color:var(--vd-warning,#efca85);margin:0 0 14px}
+#vcFirstMatchStatus[hidden]{display:none}
+@keyframes vcFirstAppear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:360px){#vcFirstMatchDialog{padding:32px 20px 16px}#vcFirstMatchTitle{font-size:24px}}
+@media(prefers-reduced-motion:reduce){#vcFirstMatchDialog[open]{animation:none}#vcFirstMatchDialog button{transition:none}}
+body[data-v2-motion="reduce"] #vcFirstMatchDialog[open]{animation:none}
 </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black vc-refined vc-v2 vc-neon" data-visual-version="2.0" data-logo-design="neon-r1" data-design-version="4.4.0" data-view="lobby">
@@ -3084,11 +3111,11 @@ async function prepareQuestions(myEpoch, practice = "mixed") {
     toast('已改用內建題庫', 'warn'); return C.generateQuestions(old, practice);
   } finally {clearTimeout(timer); if (requestController === controller) requestController = null;}
 }
-async function launch(action) {
+async function launch(action, preset = null) {
   if (busy) return;
   let room = $('joinRoomCodeInput').value.normalize('NFKC').trim();
   if (action === 'join' && !C.validCode(room)) {toast('請輸入 4 碼數字', 'warn'); $('joinRoomCodeInput').focus(); return;}
-  initAudio(); window.VocabBattleMusic?.unlockFromGesture(); play('click'); clearError(); dispose(true); activeSoloLevel = action === 'ai' ? soloLevel.slice() : 'mixed'; activeOnlineLevel=onlineLevel.slice();activeAIStrength=aiStrength; setBusy(true, action);
+  initAudio(); window.VocabBattleMusic?.unlockFromGesture(); play('click'); clearError(); dispose(true); activeSoloLevel = action === 'ai' ? (preset ? C.normalizePractice(preset.questionRange) : soloLevel.slice()) : 'mixed'; activeOnlineLevel=onlineLevel.slice();activeAIStrength=action === 'ai' && preset ? C.normalizeAIStrength(preset.aiStrength) : aiStrength; setBusy(true, action);
   const myEpoch = epoch; const name = C.cleanName($('playerNameInput').value); $('playerNameInput').value = name; safeStorage.set('vc2-name', name);
   const callbacks = {
     state: s => {if (myEpoch === epoch) {if (!usable) setStatus('已連線', true, transport?.kind === 'relay' ? '伺服器中繼' : 'WebRTC 直連'); applyState(s);}},
@@ -3119,10 +3146,16 @@ async function launch(action) {
     else toast(action === 'create' ? '房間已建立' : '已加入房間', 'success');
   } catch(e) {if (myEpoch === epoch) report(e, true);}
   finally {if (myEpoch === epoch) setBusy(false);}
+  return myEpoch === epoch && (action === 'ai' ? !!state?.matchId && currentView === 'game' : !!transport);
 }
 window.handleCreateRoom = () => launch('create');
 window.handleJoinRoom = () => launch('join');
 window.startAiMatch = () => launch('ai');
+// Use the same real AI match path, without changing the saved lobby selections.
+window.startFirstMatch = () => {
+ if (busy || currentView !== 'lobby' || window.VocabFullReset?.active) return Promise.resolve(false);
+ return launch('ai', {questionRange:['basic','intermediate'], aiStrength:'medium'});
+};
 
 const RANGE_LABELS={mixed:'全部範圍',basic:'基礎',intermediate:'中階',advanced:'進階',high:'高階',boss:'魔王',phrase:'片語',slang:'流行語'};
 const rangeDialog=$('vcRangeDialog');let editingRange='',draftRange=['mixed'],rangeTrigger=null;
@@ -4585,6 +4618,132 @@ synchronize();
 })();
 
 </script>
+<dialog id="vcFirstMatchDialog" aria-modal="true" aria-labelledby="vcFirstMatchTitle" aria-describedby="vcFirstMatchIntro vcFirstMatchBenefit">
+<button type="button" id="vcFirstMatchClose" aria-label="關閉首次對戰邀請">&#215;</button>
+<p class="vc-first-kicker">首次體驗</p>
+<h2 id="vcFirstMatchTitle" tabindex="-1">先來一場單字對戰！</h2>
+<p id="vcFirstMatchIntro">選出正確答案，10 題決勝負！</p>
+<p id="vcFirstMatchBenefit">答錯也沒關係，<br>玩完就能複習不熟的單字。</p>
+<p id="vcFirstMatchStatus" role="status" hidden></p>
+<button type="button" id="vcFirstMatchStart"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m8 5 11 7-11 7z" stroke-linejoin="round"/></svg><span>開始我的第一場</span></button>
+<button type="button" id="vcFirstMatchLater">先看看</button>
+</dialog>
+<script id="vocab-first-match">
+/* First-visit invitation only. Reuses the real engine; no invented game data or new network service. */
+(function(root){
+'use strict';
+const DB='vocab-clash-first-match-v1',KEY='welcome',FLAG='vc4-first-match-seen-v1';
+const d=root.document,$=id=>d.getElementById(id),dialog=$('vcFirstMatchDialog');
+if(!dialog||!root.VocabRetention||!root.VocabLearning||typeof root.startFirstMatch!=='function')return;
+const store=new root.VocabRetention.Store(DB,'state');
+const owner=root.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+const TEXT={"retry": "\u518d\u8a66\u4e00\u6b21", "error": "\u9019\u6b21\u6c92\u6709\u6210\u529f\u958b\u59cb\uff0c\u8acb\u518d\u8a66\u4e00\u6b21\uff0c\u6216\u6309\u300c\u5148\u770b\u770b\u300d\u56de\u4e3b\u9801\u3002"};
+let ready=false,decided=false,checking=false,stopped=false,launching=false,returnFocus=null;
+let timer=0,observer=null,reason='loading';
+const params=new URLSearchParams(location.search);
+const bypass=params.has('room')||params.get('vc-test')==='1'||params.get('vc-quick')==='1'||
+ !!d.querySelector('meta[name="vocab-manual-test"],meta[name="vocab-quick-test"]');
+function remembered(){for(const name of ['localStorage','sessionStorage'])try{if(root[name].getItem(FLAG)==='1')return true;}catch(_){}return false;}
+function remember(){if(stopped||root.VocabFullReset?.active)return;for(const name of ['localStorage','sessionStorage'])try{root[name].setItem(FLAG,'1');}catch(_){};}
+function record(status){return {id:KEY,version:1,status,owner,at:Date.now()};}
+function done(status){return status==='seen'||status==='existing';}
+function existing(){
+ const learn=root.VocabLearning,usage=root.VocabUsage?.snapshot?.(),coach=root.VocabLibraryCoach?.snapshot?.();
+ if(learn.progress.cache.size||learn.book.cache.size||root.VocabAIHistory?.summary?.().completed)return true;
+ if((usage?.totalMs||0)>0||(usage?.legacyForegroundMs||0)>0||coach?.visited||coach?.completed>0)return true;
+ try{const recent=JSON.parse(localStorage.getItem('vc3-recent-lexemes')||'[]');if(Array.isArray(recent)&&recent.length)return true;}catch(_){}
+ return false;
+}
+function dataReady(){return ready&&(!root.VocabUsage||root.VocabUsage.snapshot().ready)&&(!root.VocabLibraryCoach||root.VocabLibraryCoach.snapshot().ready);}
+function safe(){
+ if(stopped||root.VocabFullReset?.active||d.hidden||!d.hasFocus()||d.body.dataset.view!=='lobby'||
+ d.documentElement.hasAttribute('data-vc-splash')||root.VocabSplash?.snapshot?.().active||d.body.classList.contains('vc-touring'))return false;
+ if(d.querySelector('dialog[open]')||['createRoomBtn','joinRoomBtn','aiStartBtn'].some(id=>$(id)?.disabled))return false;
+ return !/^(INPUT|TEXTAREA|SELECT)$/.test(d.activeElement?.tagName||'');
+}
+function settle(value){decided=true;reason=value;clearInterval(timer);timer=0;}
+function close(restore=true){
+ if(dialog.open)dialog.close();
+ if(restore&&returnFocus?.isConnected&&!returnFocus.disabled&&d.body.dataset.view==='lobby')try{returnFocus.focus({preventScroll:true});}catch(_){}
+ returnFocus=null;
+}
+function present(){
+ returnFocus=d.activeElement;dialog.showModal();dialog.scrollTop=0;
+ $('vcFirstMatchTitle').focus({preventScroll:true});
+ root.dispatchEvent(new CustomEvent('vocab-prompt-presented',{detail:{kind:'first-match',source:'onboarding'}}));
+}
+async function tick(){
+ if(stopped||decided||checking||!dataReady()||root.VocabFullReset?.active)return;
+ if(bypass){settle('direct-entry');return;}
+ if(remembered()){settle('seen');return;}
+ if(existing()){
+  settle('existing');remember();store.transaction(KEY,raw=>({value:done(raw?.status)?raw:record('existing')})).catch(()=>{});return;
+ }
+ // A new visitor who has already entered gameplay is no longer interrupted.
+ if(['game','waiting','results'].includes(d.body.dataset.view)){settle('already-playing');remember();return;}
+ if(!safe())return;
+ checking=true;let claimed=false;
+ try{
+  const saved=await store.transaction(KEY,raw=>{
+   if(done(raw?.status)||remembered())return {result:raw||record('seen')};
+   if(!safe()||existing())return {result:null};
+   claimed=true;const value=record('seen');return {value,result:value};
+  });
+  if(!claimed){if(done(saved?.status)){remember();settle(saved.status);}return;}
+  if(stopped||root.VocabFullReset?.active)return;
+  if(!safe()||existing()){
+   await store.transaction(KEY,raw=>raw?.owner===owner?{remove:true}:{result:raw});return;
+  }
+  try{present();remember();settle('shown');}
+  catch(_){await store.transaction(KEY,raw=>raw?.owner===owner?{remove:true}:{result:raw});settle('dialog-unavailable');}
+ }catch(_){settle('storage-unavailable');}
+ finally{checking=false;}
+}
+function dismiss(){if(launching)return;close();}
+$('vcFirstMatchClose').onclick=dismiss;$('vcFirstMatchLater').onclick=dismiss;
+$('vcFirstMatchStart').onclick=()=>{
+ if(launching||!dialog.open||root.VocabFullReset?.active||d.body.dataset.view!=='lobby')return;
+ launching=true;$('vcFirstMatchStart').disabled=true;$('vcFirstMatchStatus').hidden=true;
+ close(false);
+ // Call synchronously inside the user's click so the existing audio-unlock path stays valid.
+ let task;try{task=root.startFirstMatch();}catch(_){task=Promise.resolve(false);}
+ Promise.resolve(task).then(ok=>{
+  if(ok){reason='started';return;}
+  if(!stopped&&!root.VocabFullReset?.active&&safe()){
+   $('vcFirstMatchStart').querySelector('span').textContent=TEXT.retry;
+   $('vcFirstMatchStatus').textContent=TEXT.error;$('vcFirstMatchStatus').hidden=false;
+   present();reason='retry';
+  }
+ }).catch(()=>{}).finally(()=>{launching=false;$('vcFirstMatchStart').disabled=false;});
+};
+dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
+dialog.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismiss();return;}
+ if(e.key!=='Tab')return;
+ const buttons=[...dialog.querySelectorAll('button')].filter(x=>!x.disabled&&!x.hidden);
+ const first=buttons[0],last=buttons[buttons.length-1];
+ if(e.shiftKey&&(d.activeElement===first||d.activeElement===$('vcFirstMatchTitle'))){e.preventDefault();last?.focus();}
+ else if(!e.shiftKey&&d.activeElement===last){e.preventDefault();first?.focus();}
+});
+observer=new MutationObserver(()=>{
+ if(dialog.open&&(d.body.dataset.view!=='lobby'||root.VocabFullReset?.active))close(false);
+ if(!decided)tick();
+});
+observer.observe(d.body,{attributes:true,attributeFilter:['data-view','class']});
+observer.observe(d.documentElement,{attributes:true,attributeFilter:['data-vc-splash']});
+function wake(){if(!decided)tick();}
+d.addEventListener('visibilitychange',wake);root.addEventListener('focus',wake);
+root.addEventListener('storage',e=>{if(e.key===FLAG&&e.newValue==='1'){settle('seen-other-tab');close(false);}});
+root.VocabFirstMatch=Object.freeze({
+ version:'first-match-r1',snapshot:()=>({ready,decided,reason,open:dialog.open,launching,mode:store.mode}),
+ pauseForReset(){stopped=true;clearInterval(timer);observer.disconnect();close(false);return store;}
+});
+timer=setInterval(tick,250);
+Promise.all([store.ready,root.VocabLearning.book.pending,root.VocabLearning.progress.pending,root.VocabAIHistory?.loaded]).then(()=>
+ store.transaction(KEY,raw=>({result:raw}))
+).then(saved=>{ready=true;if(done(saved?.status)||remembered())settle(saved?.status||'seen');else tick();}).catch(()=>settle('data-unavailable'));
+})(window);
+</script>
 <dialog id="vcFormatDialog" role="alertdialog" aria-modal="true" aria-labelledby="vcFormatTitle" aria-describedby="vcFormatBody vcFormatWarning">
 <h2 id="vcFormatTitle">確定格式化所有資料？</h2>
 <p id="vcFormatBody">將清除 VOCAB CLASH 在此瀏覽器儲存的單字庫與收藏、作答與複習紀錄、AI 歷史戰績、暱稱、所有個人設定及提醒紀錄。</p>
@@ -4600,7 +4759,7 @@ const M={"section": "\u683c\u5f0f\u5316\u7db2\u7ad9\u8cc7\u6599", "button": "\u6
 const $=id=>document.getElementById(id),dialog=$('vcFormatDialog');
 if(!dialog)return;
 const SIGNAL='vocab-clash-format-signal-v1',CHANNEL='vocab-clash-format-v1';
-const DB_NAMES=['vocab-clash-learning-v1','vocab-clash-progress-v1','vocab-clash-ai-history-v1','vocab-clash-daily-usage-v1','vocab-clash-usage-time-v1','vocab-clash-library-discovery-v1'];
+const DB_NAMES=['vocab-clash-learning-v1','vocab-clash-progress-v1','vocab-clash-ai-history-v1','vocab-clash-daily-usage-v1','vocab-clash-usage-time-v1','vocab-clash-library-discovery-v1','vocab-clash-first-match-v1'];
 const sender=globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 let active=false,busy=false,confirmed=false,remote=false,phase='idle',quiesceTask=null,returnFocus=null,channel=null;
 let initialSignal=null;try{initialSignal=localStorage.getItem(SIGNAL);}catch(_){}
@@ -4629,11 +4788,12 @@ async function quiesce(){
   const daily=window.VocabEngagement?.pauseForReset?.();
   const usage=window.VocabUsage?.pauseForReset?.();
   const coach=window.VocabLibraryCoach?.pauseForReset?.();
+  const firstMatch=window.VocabFirstMatch?.pauseForReset?.();
   try{window.confirmLeaveToLobby?.();}catch(_){}
   try{window.VocabLearning?.stopPronunciation?.();window.speechSynthesis?.cancel();}catch(_){}
   try{window.VocabBattleMusic?.stop();window.VocabV2Visual?.cancel?.();}catch(_){}
   for(const d of document.querySelectorAll('dialog[open]'))if(d!==dialog)try{d.close();}catch(_){}
-  const owners=[window.VocabLearning?.book,window.VocabLearning?.progress,window.VocabAIHistory,daily,usage,coach].filter(Boolean);
+  const owners=[window.VocabLearning?.book,window.VocabLearning?.progress,window.VocabAIHistory,daily,usage,coach,firstMatch].filter(Boolean);
   // Let already-started transactions finish; new queued writes are fenced.
   for(const store of owners){for(const p of [store.ready,store.loaded,store.pending])try{await p;}catch(_){}
    try{store.db?.close();}catch(_){}store.db=null;
