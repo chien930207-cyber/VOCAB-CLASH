@@ -24,13 +24,18 @@
     initialized = true;
     root.dataLayer = root.dataLayer || [];
     root.gtag = root.gtag || function () { root.dataLayer.push(arguments); };
-    root.gtag('js', new Date());
-    root.gtag('config', measurementId, {
-      send_page_view: true,
-      anonymize_ip: true,
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false
-    });
+    if (root.__vcGaConfigured !== measurementId) {
+      root.gtag('js', new Date());
+      root.gtag('config', measurementId, {
+        send_page_view: true,
+        anonymize_ip: true,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+      root.__vcGaConfigured = measurementId;
+    }
+
+    if (doc.querySelector('script[src*="googletagmanager.com/gtag/js"]')) return;
 
     const loadScript = () => {
       if (root.VocabFullReset?.active) return;

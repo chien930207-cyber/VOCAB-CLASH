@@ -1,7 +1,7 @@
 /* VOCAB CLASH offline shell & asset cache */
 'use strict';
 
-const CACHE_NAME = 'vocab-clash-shell-v1';
+const CACHE_NAME = 'vocab-clash-shell-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
