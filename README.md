@@ -167,19 +167,25 @@ VOCAB CLASH 是一款以繁體中文介面呈現的英文單字對戰與複習�
 ```text
 .
 ├── index.html
+├── sw.js
+├── site.webmanifest
 ├── .nojekyll
 ├── THIRD_PARTY_NOTICES.txt
 ├── README.md
-└── GUIDE.md
+├── js/
+│   ├── vocab-bank.js
+│   └── vocab-lexicon.js
+├── icons/
+└── docs/
 ```
 
-`index.html` 已內建題庫、樣式、圖示與前端程式，不需要另外上傳原始詞庫 CSV、題庫 JSON 或使用者資料。不要只將 ZIP 壓縮檔上傳到儲存庫。
+`index.html` 已透過 `js/vocab-bank.js`、`js/vocab-lexicon.js` 與 `sw.js` 載入與快取題庫、樣式與前端程式，不需要另外上傳原始詞庫 CSV 或使用者資料。不要只將 ZIP 壓縮檔上傳到儲存庫。
 
-將檔案放在 Pages 的發布目錄，依選定的分支與目錄設定發布。後續更新時，先匯出學習資料備份，再用新 `index.html` 覆蓋原位置，保留 `.nojekyll` 與第三方授權說明。
+將檔案放在 Pages 的發布目錄，依選定的分支與目錄設定發布。後續更新時，先匯出學習資料備份，再覆蓋更新檔案，保留 `.nojekyll` 與第三方授權說明。
 
 發布完成後，玩家重新載入原本網址並重新開房。GitHub Pages 只提供靜態網站，不會執行 Node.js／WebSocket 中繼伺服器；中繼服務需要另外部署。
 
-更多版本與更新資訊請見 [使用說明](./GUIDE.md)。
+部署與 App ID 設定細節請見 [App 設定與發布說明](./docs/APP-SETUP.md)。
 
 </details>
 
