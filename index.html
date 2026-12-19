@@ -350,6 +350,57 @@ if (location.protocol === 'https:' && !['localhost', '127.0.0.1', '[::1]'].inclu
 @media(prefers-reduced-motion:reduce){#vcFirstMatchDialog[open]{animation:none}#vcFirstMatchDialog button{transition:none}}
 body[data-v2-motion="reduce"] #vcFirstMatchDialog[open]{animation:none}
 </style>
+<style id="vocab-room-invite-style">
+#vcRoomInvite{margin:16px 0 0;text-align:left}
+#vcRoomInvite[hidden],#vcRoomInvite [hidden],#vcRoomShareDialog [hidden],#vcRoomQrDialog [hidden]{display:none!important}
+.vc-invite-actions{display:grid;gap:10px}
+.vc-invite-primary,.vc-invite-btn,.vc-share-line{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 14px;border-radius:12px;font:inherit;font-size:14px;font-weight:700;line-height:1.25;text-decoration:none;cursor:pointer;touch-action:manipulation;transition:transform .12s,filter .15s,background-color .15s,border-color .15s}
+.vc-invite-primary{width:100%;background:var(--nc-button,linear-gradient(180deg,#8cf1ff 0%,#43c9f7 48%,#29a3e7 100%));color:#042442;border:1px solid #baf6ff;border-bottom:2px solid #1271a6;box-shadow:0 6px 18px rgba(41,163,231,.24)}
+.vc-invite-primary:hover:not(:disabled){filter:brightness(1.05)}
+.vc-invite-btn{background:var(--vd-raised,#192c4f);color:var(--vd-text,#f3f8ff);border:1px solid var(--vd-line,#375675)}
+.vc-invite-btn:hover:not(:disabled){background:#243d6b;border-color:#69b8e6}
+.vc-share-line{background:#05b34c;color:#fff;border:1px solid #2ee077;box-shadow:0 6px 16px rgba(5,179,76,.24)}
+.vc-share-line:hover{filter:brightness(1.06)}
+.vc-invite-primary:active:not(:disabled),.vc-invite-btn:active:not(:disabled),.vc-share-line:active{transform:scale(.98)}
+.vc-invite-primary:disabled,.vc-invite-btn:disabled{opacity:.55;cursor:not-allowed}
+.vc-invite-primary svg,.vc-invite-btn svg,.vc-share-line svg{width:18px;height:18px;flex:0 0 18px}
+.vc-invite-full{width:100%}
+.vc-invite-status{margin:10px 0 0;font-size:13px;line-height:1.5;color:#83e7df;text-align:center}
+.vc-invite-manual{box-sizing:border-box;display:block;width:100%;margin:10px 0 0;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--vd-line,#375675);background:var(--vd-input,#080f27);color:var(--vd-text,#f3f8ff);font-size:14px}
+#vcRoomShareDialog,#vcRoomQrDialog,#vcJoinInviteDialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(410px,calc(100vw - 24px));max-width:410px;max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--vd-line,#375675);border-radius:22px;background:linear-gradient(165deg,#152849 0%,#0d1a33 100%);color:var(--vd-text,#f3f8ff);box-shadow:0 28px 80px rgba(0,0,0,.62);overflow-y:auto;overscroll-behavior:contain}
+#vcRoomShareDialog::backdrop,#vcRoomQrDialog::backdrop,#vcJoinInviteDialog::backdrop{background:rgba(2,6,23,.74);backdrop-filter:blur(5px)}
+#vcRoomShareDialog[open],#vcRoomQrDialog[open],#vcJoinInviteDialog[open]{animation:vcFirstAppear .18s ease-out}
+.vc-invite-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 12px;border-bottom:1px solid rgba(117,192,255,.18)}
+.vc-invite-dialog-head h2{margin:0;font-size:18px;font-weight:800;line-height:1.3;color:#f3f8ff}
+.vc-invite-close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;border:0;border-radius:12px;background:transparent;color:var(--vd-muted,#b5c6e3);cursor:pointer;padding:0}
+.vc-invite-close:hover{background:rgba(117,192,255,.12);color:#fff}
+.vc-invite-close svg{width:20px;height:20px}
+.vc-invite-dialog-body{display:grid;gap:12px;padding:18px 20px 22px;text-align:center}
+.vc-invite-dialog-sub{margin:0;font-size:13px;line-height:1.65;color:var(--vd-muted,#b5c6e3)}
+.vc-invite-preview{display:grid;gap:4px;padding:12px 14px;border-radius:12px;background:var(--vd-input,#080f27);border:1px solid rgba(117,192,255,.24);text-align:left}
+.vc-invite-preview strong{font-size:18px;font-weight:800;letter-spacing:.08em;color:#8cf1ff;font-variant-numeric:tabular-nums}
+.vc-invite-preview span{font-size:12px;color:var(--vd-muted,#b5c6e3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vc-qr-body{justify-items:center}
+.vc-qr-stage{width:100%;max-width:248px;padding:14px;box-sizing:border-box;background:#fff;border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+#vcRoomQrSvg svg{display:block;width:100%;height:auto;fill:none;stroke:none!important;stroke-width:0!important}
+#vcRoomQrSvg svg rect,#vcRoomQrSvg svg path{stroke:none!important;stroke-width:0!important}
+.vc-invite-code-pill{display:inline-flex;align-items:center;justify-content:center;padding:6px 18px;border-radius:999px;background:rgba(140,241,255,.14);border:1px solid rgba(140,241,255,.38);color:#8cf1ff;font-size:18px;font-weight:800;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+#vcJoinInviteDialog{padding:28px 22px 20px;text-align:center}
+.vc-join-close{position:absolute;top:10px;right:10px}
+.vc-join-kicker{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.1em;color:#8cf1ff}
+#vcJoinInviteTitle{margin:0 0 16px;font-size:24px;font-weight:800;color:#f3f8ff}
+.vc-join-code-box{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:0 auto 12px;padding:10px 26px;border-radius:16px;background:var(--vd-input,#080f27);border:1px solid rgba(140,241,255,.45)}
+.vc-join-code-box span{font-size:11px;letter-spacing:.1em;color:var(--vd-muted,#b5c6e3)}
+.vc-join-code-box strong{font-size:38px;line-height:1.15;font-weight:800;letter-spacing:.18em;color:#8cf1ff;font-variant-numeric:tabular-nums;padding-left:.18em}
+.vc-join-label{display:block;text-align:left;font-size:13px;font-weight:700;color:var(--vd-text,#f3f8ff);margin:14px 0 6px}
+#vcInviteNickname{box-sizing:border-box;display:block;width:100%;min-height:46px;padding:10px 14px;margin:0 0 14px;border-radius:12px;border:1px solid var(--vd-line,#375675);background:var(--vd-input,#080f27);color:var(--vd-text,#f3f8ff);font-size:16px}
+#vcInviteNickname:focus-visible{outline:2px solid #8cf1ff;outline-offset:2px}
+.vc-invite-link-btn{display:block;width:100%;min-height:44px;margin:8px 0 0;border:0;border-radius:10px;background:transparent;color:var(--vd-muted,#b5c6e3);font-size:14px;font-weight:600;cursor:pointer}
+.vc-invite-link-btn:hover{color:#fff;background:rgba(117,192,255,.1)}
+:is(#vcRoomInvite,#vcRoomShareDialog,#vcRoomQrDialog,#vcJoinInviteDialog) :focus-visible{outline:2px solid #8cf1ff;outline-offset:2px}
+@media(max-width:420px){.vc-qr-stage{max-width:224px;padding:12px}}
+@media(prefers-reduced-motion:reduce){#vcRoomShareDialog[open],#vcRoomQrDialog[open],#vcJoinInviteDialog[open]{animation:none}:is(#vcRoomInvite,#vcRoomShareDialog,#vcRoomQrDialog,#vcJoinInviteDialog) :is(button,a){transition:none}}
+</style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black vc-refined vc-v2 vc-neon" data-visual-version="2.0" data-logo-design="neon-r1" data-design-version="4.4.0" data-view="lobby">
 
@@ -1629,7 +1680,7 @@ function question(q){
 return Object.freeze({question,category,isSlang,knownEntry,chinesePrompt,posLabels});
 });
 </script>
-<script src="./js/vocab-lexicon.js"></script><script src="./js/vocab-analytics.js" defer></script><script>
+<script src="./js/vocab-lexicon.js"></script><script src="./js/vocab-analytics.js" defer></script><script src="./js/vocab-qr.js" defer></script><script src="./js/vocab-room-invite.js" defer></script><script>
 
 (function(root,factory){
  if(typeof module==='object'&&module.exports)module.exports=factory(require('./lexicon.generated'));
@@ -2857,7 +2908,7 @@ function view(name) {
   if (changedView) window.scrollTo(0, 0);
   scheduleTimerLoop();
 
-  } finally { publishBattleMusic(); }
+  } finally { publishBattleMusic(); window.dispatchEvent(new Event('vocab-waiting-updated')); }
 }
 function formatScore(value) {return Number(value).toLocaleString('en-US', {useGrouping: false, maximumFractionDigits: 2});}
 function renderScore(node, value) {
@@ -3006,7 +3057,7 @@ function dispose(leave = true) {
   stopSounds(); stopVibration();
   try {old?.dispose(leave);} catch (error) {console.warn('Connection cleanup:', error);}
 
-  } finally { publishBattleMusic(); }
+  } finally { publishBattleMusic(); window.dispatchEvent(new Event('vocab-waiting-updated')); }
 }
 function activeMatch() {return state && ['preparing','countdown','question','reveal','paused'].includes(state.phase);}
 function returnToLobby() {
@@ -3251,8 +3302,17 @@ function renderWaiting() {
   btn.textContent = starting ? '準備中…' : s.role === 'p2' ? '等待房主開始…' : can ? '開始對戰' : '等待好友加入…';
   $('waitingTransport').textContent = '請保持頁面開啟';
   setText($('waitingQuestionRange'),'題庫範圍：'+(Array.isArray(s.questionRange)?rangeLabel(s.questionRange):s.role==='p1'?rangeLabel(activeOnlineLevel):'由房主設定'));
-
+  window.dispatchEvent(new Event('vocab-waiting-updated'));
 }
+window.VocabRoomState = () => ({
+  room: state?.room || '',
+  role: state?.role || '',
+  phase: state?.phase || '',
+  view: currentView,
+  guestConnected: !!state?.players?.p2?.connected,
+  relayUrl,
+  isAi: transport?.kind === 'ai'
+});
 function updateScoreboard() {
   for (const role of ['p1', 'p2']) {
     const r = role.toUpperCase(), name = state.players[role]?.name || 'Player';
@@ -3455,7 +3515,7 @@ async function copyText(text) {
 }
 window.copyRoomCode = async () => {
   const code = state?.room; if (!code) return;
-  try {await copyText(code); toast('已複製房號：' + code, 'success');} catch(e) {report(e);}
+  try {await copyText(code); toast('已複製房號：' + code, 'success'); window.VocabAnalytics?.track('room_copy_code');} catch(e) {report(e);}
 };
 window.openConnectionSettings = () => {
   $('relayUrlInput').value = relayUrl; $('relayUrlInput').disabled = !!transport; $('saveSettingsBtn').disabled = false;
