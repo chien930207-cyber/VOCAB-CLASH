@@ -1,30 +1,29 @@
 /* VOCAB CLASH offline shell & asset cache */
 'use strict';
 
-const CACHE_NAME = 'vocab-clash-shell-v5';
+const CACHE_NAME = 'vocab-clash-shell-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
   './site.webmanifest?v=vc-app-identity-r3',
-  './js/vocab-bank.js',
-  './js/vocab-lexicon.js',
-  './js/vocab-analytics.js',
-  './js/vocab-qr.js',
-  './js/vocab-room-invite.js',
-  './js/vocab-migrate.js',
+  './js/vocab-bank.js?v=vc-r6',
+  './js/vocab-lexicon.js?v=vc-r6',
+  './js/vocab-analytics.js?v=vc-r6',
+  './js/vocab-qr.js?v=vc-r6',
+  './js/vocab-room-invite.js?v=vc-r6',
+  './js/vocab-migrate.js?v=vc-r6',
   './icons/vocab-app-r2-192.png',
-  './icons/vocab-app-r2-512.png',
-  './icons/vocab-maskable-r2-512.png',
   './icons/vocab-tab-r2-16.png',
   './icons/vocab-tab-r2-32.png',
-  './icons/vocab-tab-r2-48.png',
-  './icons/vocab-tab-r2.ico'
+  './icons/vocab-tab-r2-48.png'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_ASSETS))
+      .then(cache => Promise.allSettled(
+        CORE_ASSETS.map(url => cache.add(url).catch(() => {}))
+      ))
       .then(() => self.skipWaiting())
   );
 });
@@ -62,6 +61,27 @@ self.addEventListener('fetch', event => {
           return res;
         })
         .catch(() => caches.match(req).then(hit => hit || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  if (url.pathname.endsWith('.js')) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(cache =>
+        cache.match(req).then(hit => {
+          const network = fetch(req).then(res => {
+            if (res && res.ok && res.type === 'basic') {
+              cache.put(req, res.clone()).catch(() => {});
+            }
+            return res;
+          }).catch(() => hit);
+          if (hit) {
+            event.waitUntil(network);
+            return hit;
+          }
+          return network;
+        })
+      )
     );
     return;
   }
