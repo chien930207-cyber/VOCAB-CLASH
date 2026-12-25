@@ -57,8 +57,9 @@
   function buildInviteLink(roomCode, relayUrl = '') {
     const code = String(roomCode || '').normalize('NFKC').trim();
     if (!validCode(code)) return '';
-    let base = doc.querySelector('link[rel="canonical"]')?.href || 'https://vocab-clash.pages.dev/';
-    if (root.location.protocol === 'https:' && !isLocalHost()) {
+    const canonical = doc.querySelector('link[rel="canonical"]')?.href || 'https://vocab-clash.pages.dev/';
+    let base = canonical;
+    if (root.location.protocol === 'https:' && !isLocalHost() && !/\.github\.io$/i.test(root.location.hostname)) {
       try {
         const current = new URL('./', root.location.href);
         current.search = '';

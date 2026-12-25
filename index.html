@@ -1680,7 +1680,7 @@ function question(q){
 return Object.freeze({question,category,isSlang,knownEntry,chinesePrompt,posLabels});
 });
 </script>
-<script src="./js/vocab-lexicon.js"></script><script src="./js/vocab-analytics.js" defer></script><script src="./js/vocab-qr.js" defer></script><script src="./js/vocab-room-invite.js" defer></script><script>
+<script src="./js/vocab-lexicon.js"></script><script src="./js/vocab-analytics.js" defer></script><script src="./js/vocab-qr.js" defer></script><script src="./js/vocab-room-invite.js" defer></script><script src="./js/vocab-migrate.js" defer></script><script>
 
 (function(root,factory){
  if(typeof module==='object'&&module.exports)module.exports=factory(require('./lexicon.generated'));
@@ -3950,7 +3950,7 @@ function standalone(){return media.matches||navigator.standalone===true;}
 function installed(){return standalone()||knownInstalled;}
 function local(){return isPreview||!/^https?:$/.test(location.protocol);}
 function installLabel(){return p.mobile?L.mobile:L.desktop;}
-function shareURL(){return local()?overrideURL:siteHome;}
+function shareURL(){if(local())return overrideURL;const canon=C.cleanSiteUrl(document.querySelector('link[rel="canonical"]')?.href||'');return (canon&&/\.github\.io$/i.test(location.hostname))?canon:(siteHome||canon);}
 function busyGame(){return ['createRoomBtn','joinRoomBtn','aiStartBtn'].some(id=>$(id)?.disabled);}
 function splash(){return document.documentElement.hasAttribute('data-vc-splash')||!!window.VocabSplash?.snapshot?.().active;}
 function readableView(){return ['lobby','results'].includes(document.body.dataset.view)&&!busyGame();}
@@ -4717,7 +4717,7 @@ const TEXT={"retry": "\u518d\u8a66\u4e00\u6b21", "error": "\u9019\u6b21\u6c92\u6
 let ready=false,decided=false,checking=false,stopped=false,launching=false,returnFocus=null;
 let timer=0,observer=null,reason='loading';
 const params=new URLSearchParams(location.search);
-const bypass=params.has('room')||params.get('vc-test')==='1'||params.get('vc-quick')==='1'||
+const bypass=params.has('room')||params.has('migrate')||params.get('vc-test')==='1'||params.get('vc-quick')==='1'||
  !!d.querySelector('meta[name="vocab-manual-test"],meta[name="vocab-quick-test"]');
 function remembered(){for(const name of ['localStorage','sessionStorage'])try{if(root[name].getItem(FLAG)==='1')return true;}catch(_){}return false;}
 function remember(){if(stopped||root.VocabFullReset?.active)return;for(const name of ['localStorage','sessionStorage'])try{root[name].setItem(FLAG,'1');}catch(_){};}
