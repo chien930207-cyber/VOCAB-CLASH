@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>VOCAB CLASH | 已搬家至新網址</title>
+  <meta name="description" content="VOCAB CLASH 已搬家至 vocab-clash.pages.dev，可一鍵帶著單字紀錄與學習進度前往新網址。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:site_name" content="VOCABCLASH">
+  <meta property="og:title" content="VOCABCLASH｜把背單字，變成一場遊戲。">
+  <meta property="og:description" content="可以和朋友對戰，也能自己練習。不熟的單字還能收藏、聽發音、再複習。">
+  <meta property="og:url" content="https://vocab-clash.pages.dev/">
+  <meta property="og:image" content="https://vocab-clash.pages.dev/share-logo.png">
+  <meta property="og:image:secure_url" content="https://vocab-clash.pages.dev/share-logo.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="VOCABCLASH｜把背單字，變成一場遊戲。">
+  <meta name="twitter:description" content="可以和朋友對戰，也能自己練習。不熟的單字還能收藏、聽發音、再複習。">
+  <meta name="twitter:image" content="https://vocab-clash.pages.dev/share-logo.png">
+  <link rel="canonical" href="https://vocab-clash.pages.dev/">
+  <meta name="theme-color" content="#060b20">
+  <style>
+    :root{color-scheme:dark}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#0e2240 0%,#020617 65%);color:#f1f5f9;font-family:'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif}
+    .card{width:min(460px,100%);background:rgba(15,23,42,.92);border:1px solid #164e63;border-radius:24px;padding:30px 24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+    .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#083344;border:1px solid #155e75;color:#67e8f9;font-size:12px;font-weight:700;margin-bottom:14px}
+    .logo{font-size:28px;font-weight:900;letter-spacing:.04em;margin:0 0 8px;background:linear-gradient(90deg,#22d3ee,#a5f3fc,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
+    h1{font-size:21px;font-weight:800;margin:0 0 10px;line-height:1.4}
+    p{font-size:14px;line-height:1.7;color:#cbd5e1;margin:0 0 14px}
+    .dest{display:inline-block;padding:4px 10px;border-radius:8px;background:#020617;border:1px solid #334155;color:#67e8f9;font-family:ui-monospace,Consolas,monospace;font-size:13px;font-weight:700}
+    .summary{margin:16px 0 18px;padding:14px;border-radius:14px;background:#020617;border:1px solid #1e293b;text-align:left;font-size:13px;line-height:1.7;color:#e2e8f0}
+    .summary strong{color:#67e8f9}
+    .summary .muted{color:#94a3b8;font-size:12px;margin-top:4px;display:block}
+    .actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:11px 16px;border-radius:14px;border:1px solid #334155;background:#1e293b;color:#f1f5f9;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .12s,border-color .15s,opacity .15s}
+    .btn:hover{border-color:#22d3ee}
+    .btn:active{transform:scale(.98)}
+    .btn:disabled{opacity:.55;cursor:not-allowed}
+    .btn.primary{background:linear-gradient(90deg,#06b6d4,#3b82f6);border-color:transparent;color:#020617;font-size:15px}
+    .btn.ghost{background:transparent;color:#94a3b8;font-size:13px;min-height:40px}
+    .status{margin:14px 0 0;padding:11px 12px;border-radius:12px;background:#083344;border:1px solid #155e75;color:#ecfeff;font-size:13px;line-height:1.6}
+    .status.ok{background:#022c22;border-color:#10b981;color:#a7f3d0}
+    .status.warn{background:#451a03;border-color:#d97706;color:#fde68a}
+    .spinner{width:30px;height:30px;margin:14px auto;border:3px solid #1e293b;border-top-color:#22d3ee;border-radius:50%;animation:spin .8s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .note{margin-top:16px;font-size:12px;color:#64748b;line-height:1.6}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge">新網址上線</div>
+    <div class="logo">VOCAB CLASH</div>
+    <h1 id="headline">正在檢查本機單字紀錄…</h1>
+    <p id="subtext">我們已搬家至新網址 <span class="dest" id="destLabel">vocab-clash.pages.dev</span>，原本的功能與更新都會在那裡持續運作。</p>
+    <div class="spinner" id="loader"></div>
+    <div class="summary" id="summaryBox" hidden></div>
+    <div class="actions" id="actions"></div>
+    <div class="status" id="statusBox" hidden></div>
+    <div class="note" id="footNote">舊網址上的本機資料不會被刪除，搬移過程只在你的瀏覽器中進行，不會上傳到任何伺服器。</div>
+  </main>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const DEFAULT_TARGET = 'https://vocab-clash.pages.dev';
+    const APP_ID = 'vocab-clash-migration';
+    const VERSION = 1;
+    const SKIP_KEYS = new Set(['vocab-clash-format-signal-v1']);
+    const DB_SPECS = [
+      { name: 'vocab-clash-learning-v1', store: 'words' },
+      { name: 'vocab-clash-progress-v1', store: 'attempts' },
+      { name: 'vocab-clash-ai-history-v1', store: 'matches' },
+      { name: 'vocab-clash-daily-usage-v1', store: 'days' },
+      { name: 'vocab-clash-usage-time-v1', store: 'totals' },
+      { name: 'vocab-clash-library-discovery-v1', store: 'state' },
+      { name: 'vocab-clash-first-match-v1', store: 'state' }
+    ];
+
+    const params = new URLSearchParams(location.search);
+    const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+    let targetOrigin = DEFAULT_TARGET;
+    if (isLocal && params.has('target')) {
+      try {
+        const candidate = new URL(params.get('target'));
+        if (candidate.protocol === 'http:' && (candidate.hostname === '127.0.0.1' || candidate.hostname === 'localhost')) {
+          targetOrigin = candidate.origin;
+        }
+      } catch (_) {}
+    }
+
+    const $ = id => document.getElementById(id);
+    $('destLabel').textContent = new URL(targetOrigin).host;
+
+    function buildTargetUrl(extraParams) {
+      const u = new URL('/', targetOrigin);
+      const room = params.get('room');
+      const relay = params.get('relay');
+      if (room) u.searchParams.set('room', room);
+      if (relay) u.searchParams.set('relay', relay);
+      if (extraParams) {
+        for (const [k, v] of Object.entries(extraParams)) u.searchParams.set(k, v);
+      }
+      return u.href;
+    }
+
+    function ownsKey(k) {
+      if (typeof k !== 'string' || SKIP_KEYS.has(k)) return false;
+      return /^(?:vocab-clash-|vocabclash[-_:]|vc[234]-)/i.test(k) || /^vc-(?:study-|battle-music-|engagement-)/.test(k);
+    }
+
+    function setStatus(text, kind) {
+      const box = $('statusBox');
+      if (!text) {
+        box.hidden = true;
+        return;
+      }
+      box.hidden = false;
+      box.className = 'status' + (kind ? ' ' + kind : '');
+      box.textContent = text;
+    }
+
+    function cleanupOldServiceWorker() {
+      try {
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations()
+            .then(regs => Promise.all(regs.map(r => r.unregister())))
+            .catch(() => {});
+        }
+        if ('caches' in window) {
+          caches.keys()
+            .then(keys => Promise.all(keys.filter(k => /^vocab-?clash(?:[-_:]|$)/i.test(k)).map(k => caches.delete(k))))
+            .catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function readAllFromDB(spec) {
+      return new Promise(resolve => {
+        if (!window.indexedDB) {
+          resolve([]);
+          return;
+        }
+        let settled = false;
+        const done = val => {
+          if (settled) return;
+          settled = true;
+          resolve(val);
+        };
+        try {
+          // Use open(name) without version so we never accidentally create empty DBs
+          // unless they already exist; if missing, upgrade creates nothing and we abort.
+          let existed = true;
+          const req = window.indexedDB.open(spec.name);
+          req.onupgradeneeded = () => {
+            existed = false;
+            try { req.transaction.abort(); } catch (_) {}
+          };
+          req.onerror = () => done([]);
+          req.onblocked = () => done([]);
+          req.onsuccess = () => {
+            const db = req.result;
+            if (!existed || !db.objectStoreNames.contains(spec.store)) {
+              try { db.close(); } catch (_) {}
+              done([]);
+              return;
+            }
+            try {
+              const tx = db.transaction(spec.store, 'readonly');
+              const store = tx.objectStore(spec.store);
+              const allReq = store.getAll();
+              allReq.onsuccess = () => {
+                const rows = Array.isArray(allReq.result) ? allReq.result : [];
+                try { db.close(); } catch (_) {}
+                done(rows);
+              };
+              allReq.onerror = () => {
+                try { db.close(); } catch (_) {}
+                done([]);
+              };
+            } catch (_) {
+              try { db.close(); } catch (_) {}
+              done([]);
+            }
+          };
+        } catch (_) {
+          done([]);
+        }
+      });
+    }
+
+    async function collectPayload() {
+      const ls = {};
+      try {
+        for (let i = 0; i < localStorage.length; i += 1) {
+          const k = localStorage.key(i);
+          if (!ownsKey(k)) continue;
+          const v = localStorage.getItem(k);
+          if (typeof v === 'string') ls[k] = v;
+        }
+      } catch (_) {}
+
+      const databases = {};
+      for (const spec of DB_SPECS) {
+        const rows = await readAllFromDB(spec);
+        if (rows.length) databases[spec.name] = rows;
+      }
+
+      const words = (databases['vocab-clash-learning-v1'] || []).length;
+      const attempts = (databases['vocab-clash-progress-v1'] || []).length;
+      const matches = (databases['vocab-clash-ai-history-v1'] || []).length;
+      const totalRec = (databases['vocab-clash-usage-time-v1'] || []).find(r => r && typeof r.totalMs === 'number');
+      const totalMs = totalRec ? totalRec.totalMs : 0;
+      const hasNamedSettings = !!(ls['vc2-name'] || ls['vc4-solo-levels'] || ls['vc4-online-levels'] || ls['vc4-ai-strength']);
+
+      const payload = {
+        app: APP_ID,
+        version: VERSION,
+        exportedAt: new Date().toISOString(),
+        sourceOrigin: location.origin,
+        localStorage: ls,
+        databases
+      };
+
+      return {
+        payload,
+        stats: {
+          words,
+          attempts,
+          matches,
+          totalMs,
+          lsCount: Object.keys(ls).length,
+          nickname: ls['vc2-name'] || '',
+          hasData: words > 0 || attempts > 0 || matches > 0 || totalMs > 0 || hasNamedSettings
+        }
+      };
+    }
+
+    function downloadJson(payload) {
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'vocab-clash-migration.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function encodeGzipBase64Url(obj) {
+      if (typeof CompressionStream !== 'function') return null;
+      const json = JSON.stringify(obj);
+      const cs = new CompressionStream('gzip');
+      const stream = new Blob([json]).stream().pipeThrough(cs);
+      const buf = new Uint8Array(await new Response(stream).arrayBuffer());
+      let bin = '';
+      for (let i = 0; i < buf.length; i += 1) bin += String.fromCharCode(buf[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function renderNoData() {
+      $('loader').hidden = true;
+      const hasRoom = !!params.get('room');
+      let remaining = hasRoom ? 1 : 3;
+      $('headline').textContent = 'VOCAB CLASH 已搬家至新網址';
+      $('subtext').innerHTML = hasRoom
+        ? '偵測到對戰房間邀請，正在為你自動前往新網址…'
+        : '本機沒有偵測到舊紀錄，將在 <strong id="countdown">' + remaining + '</strong> 秒後自動前往 <span class="dest">' + new URL(targetOrigin).host + '</span>。';
+
+      const go = document.createElement('a');
+      go.className = 'btn primary';
+      go.href = buildTargetUrl();
+      go.textContent = '立即前往新網址';
+      $('actions').replaceChildren(go);
+
+      if (hasRoom) {
+        setTimeout(() => { location.replace(buildTargetUrl()); }, 500);
+        return;
+      }
+      const timer = setInterval(() => {
+        remaining -= 1;
+        const cd = $('countdown');
+        if (cd) cd.textContent = String(Math.max(0, remaining));
+        if (remaining <= 0) {
+          clearInterval(timer);
+          location.replace(buildTargetUrl());
+        }
+      }, 1000);
+    }
+
+    function renderWithData(collected) {
+      const { payload, stats } = collected;
+      $('loader').hidden = true;
+      $('headline').textContent = 'VOCAB CLASH 已搬家至新網址';
+      $('subtext').innerHTML = '偵測到你在舊網址有單字記憶，建議點擊下方按鈕一鍵帶去 <span class="dest">' + new URL(targetOrigin).host + '</span>。';
+
+      const parts = [];
+      if (stats.words > 0) parts.push('<strong>' + stats.words + '</strong> 個收藏／錯題');
+      if (stats.attempts > 0) parts.push('<strong>' + stats.attempts + '</strong> 筆作答紀錄');
+      if (stats.matches > 0) parts.push('<strong>' + stats.matches + '</strong> 場 AI 紀錄');
+      if (stats.totalMs >= 60000) parts.push('<strong>' + Math.floor(stats.totalMs / 60000) + '</strong> 分鐘學習時間');
+      else if (stats.totalMs > 0) parts.push('<strong>' + Math.ceil(stats.totalMs / 1000) + '</strong> 秒學習時間');
+
+      const summary = $('summaryBox');
+      summary.hidden = false;
+      summary.innerHTML =
+        '<div>偵測到本機舊紀錄：' + (parts.length ? parts.join('・') : '個人設定與偏好') + '</div>' +
+        (stats.nickname ? '<span class="muted">玩家暱稱：' + stats.nickname.replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c])) + '</span>' : '');
+
+      const migrateBtn = document.createElement('button');
+      migrateBtn.type = 'button';
+      migrateBtn.id = 'migrateBtn';
+      migrateBtn.className = 'btn primary';
+      migrateBtn.textContent = '一鍵帶著單字紀錄前往新網址';
+
+      const downloadBtn = document.createElement('button');
+      downloadBtn.type = 'button';
+      downloadBtn.id = 'downloadBtn';
+      downloadBtn.className = 'btn';
+      downloadBtn.textContent = '下載完整紀錄檔（.json）';
+
+      const directLink = document.createElement('a');
+      directLink.id = 'directLink';
+      directLink.className = 'btn ghost';
+      directLink.href = buildTargetUrl();
+      directLink.textContent = '不搬移紀錄，直接前往新網址';
+
+      let popup = null;
+      let handshakeDone = false;
+      let payloadSent = false;
+
+      window.addEventListener('message', event => {
+        if (event.origin !== targetOrigin) return;
+        const data = event.data;
+        if (!data || typeof data !== 'object') return;
+        if (data.type === 'vc-migrate-ready' && !payloadSent && popup && !popup.closed) {
+          payloadSent = true;
+          setStatus('正在傳送單字紀錄到新網址…', '');
+          try {
+            popup.postMessage({ type: 'vc-migrate-payload', payload }, targetOrigin);
+          } catch (_) {
+            payloadSent = false;
+          }
+        } else if (data.type === 'vc-migrate-ack' && !handshakeDone) {
+          handshakeDone = true;
+          if (data.ok) {
+            migrateBtn.textContent = '已搬移完成，開啟新網址';
+            migrateBtn.disabled = false;
+            setStatus('✅ 紀錄已成功搬移至新網址！舊網址的資料仍保留在本機備份。', 'ok');
+          } else {
+            migrateBtn.disabled = false;
+            setStatus('搬移時發生問題，建議改用「下載完整紀錄檔（.json）」，再到新網址匯入。', 'warn');
+          }
+        }
+      });
+
+      migrateBtn.addEventListener('click', () => {
+        if (handshakeDone) {
+          location.href = buildTargetUrl();
+          return;
+        }
+        payloadSent = false;
+        const url = buildTargetUrl({ migrate: '1' });
+        // MUST call window.open synchronously inside click handler (no await before this)
+        popup = window.open(url, 'vocab_clash_migrate');
+        if (!popup) {
+          setStatus('瀏覽器擋住了新視窗，正在嘗試改用壓縮網址自動搬移…', 'warn');
+          encodeGzipBase64Url(payload).then(encoded => {
+            if (encoded && encoded.length <= 32000) {
+              location.href = buildTargetUrl() + '#vc-migrate=' + encoded;
+            } else {
+              setStatus('紀錄較大無法透過網址直接帶過去，請先點「下載完整紀錄檔（.json）」，再前往新網址匯入。', 'warn');
+              directLink.href = buildTargetUrl({ migrate: 'file' });
+              directLink.textContent = '前往新網址並匯入 .json 紀錄檔';
+            }
+          }).catch(() => {
+            setStatus('請先點「下載完整紀錄檔（.json）」，再前往新網址匯入。', 'warn');
+            directLink.href = buildTargetUrl({ migrate: 'file' });
+            directLink.textContent = '前往新網址並匯入 .json 紀錄檔';
+          });
+          return;
+        }
+        migrateBtn.disabled = true;
+        setStatus('已開啟新網址視窗，等待接收單字紀錄…', '');
+        setTimeout(() => {
+          if (!handshakeDone) {
+            migrateBtn.disabled = false;
+            setStatus('如果新視窗沒有自動完成，請改用「下載完整紀錄檔（.json）」，再到新網址匯入。', 'warn');
+          }
+        }, 12000);
+      });
+
+      downloadBtn.addEventListener('click', () => {
+        downloadJson(payload);
+        setStatus('已下載 vocab-clash-migration.json，接下來點下方連結到新網址匯入即可。', 'ok');
+        directLink.href = buildTargetUrl({ migrate: 'file' });
+        directLink.textContent = '前往新網址並匯入 .json 紀錄檔';
+      });
+
+      $('actions').replaceChildren(migrateBtn, downloadBtn, directLink);
+    }
+
+    cleanupOldServiceWorker();
+    collectPayload().then(collected => {
+      if (collected.stats.hasData) renderWithData(collected);
+      else renderNoData();
+    }).catch(() => {
+      renderNoData();
+    });
+  })();
+  </script>
+</body>
+</html>
