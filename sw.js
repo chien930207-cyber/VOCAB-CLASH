@@ -13,8 +13,8 @@ self.addEventListener('activate', event => {
           .filter(key => /^vocab-?clash(?:[-_:]|$)/i.test(key))
           .map(key => caches.delete(key))
       ))
-      .then(() => self.registration.unregister())
       .then(() => self.clients.claim())
+      .then(() => self.registration.unregister())
       .catch(() => {})
   );
 });
