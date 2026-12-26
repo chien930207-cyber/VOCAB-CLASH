@@ -813,7 +813,7 @@ try{
 <details id="appInstallManual"><summary>安裝方式</summary><p id="appDisplayStatus" role="status"></p><p id="appInstallSteps"></p><p class="vc-engagement-note">安裝 App 不會自動備份學習紀錄，重要資料請另外匯出。</p><p hidden id="appInstallFeedback" role="status"></p><a hidden href="./" id="appOpenPage" rel="noopener noreferrer" target="_blank">開啟獨立遊戲頁面</a><a href="./logo-check.html" id="appIconCheck" rel="noopener" target="_blank">檢查圖示與設定</a></details>
 <details hidden id="vcReminderTests"><summary>提醒測試</summary><p>每天累計使用第 5 分鐘新增 App，第 10 分鐘分享，各提醒一次。測試不影響當天紀錄。</p>
 <div class="vc-test-grid"><button type="button" id="vcTestShare">預覽分享提醒</button><button type="button" id="vcTestInstall">預覽安裝提醒</button><button type="button" id="vcTestDue">模擬到提醒時間</button><button type="button" id="vcTestReset">重播測試提醒</button></div>
-<p id="vcReminderClock" style="white-space:pre-line"></p><p id="vcReminderStorage"></p><div id="vcPreviewURLRow"><label for="vcTestURL">正式遊戲網址（本機預覽選填）</label><input type="url" inputmode="url" id="vcTestURL" autocomplete="url" spellcheck="false" placeholder="https://..." aria-describedby="vcReminderTestStatus"><button type="button" id="vcTestSaveURL">使用這個網址</button></div><p id="vcReminderTestStatus" role="status"></p></details></details><section id="vcFormatSettings" aria-labelledby="vcFormatHeading"><h4 id="vcFormatHeading">格式化網站資料</h4><p>清除這個瀏覽器的學習紀錄與設定，恢復初始狀態。</p><button type="button" id="resetAiHistoryBtn" aria-haspopup="dialog" aria-controls="vcFormatDialog" aria-label="格式化 VOCAB CLASH 所有本機資料">格式化</button><p id="vcFormatLock" role="status" hidden></p></section><button class="vc-primary" id="saveSettingsBtn" onclick="saveConnectionSettings()" type="button">完成</button></div></dialog>
+<p id="vcReminderClock" style="white-space:pre-line"></p><p id="vcReminderStorage"></p><div id="vcPreviewURLRow"><label for="vcTestURL">正式遊戲網址（本機預覽選填）</label><input type="url" inputmode="url" id="vcTestURL" autocomplete="url" spellcheck="false" placeholder="https://..." aria-describedby="vcReminderTestStatus"><button type="button" id="vcTestSaveURL">使用這個網址</button></div><p id="vcReminderTestStatus" role="status"></p></details></details><section id="vcMigrateSettings" aria-labelledby="vcMigrateHeading" style="border-top:1px solid var(--vd-line,#33445c);margin-top:20px;padding-top:20px"><h4 id="vcMigrateHeading" style="font-size:15px;font-weight:700;color:#eef3fc;margin:0 0 7px">匯入舊網址單字紀錄</h4><p style="margin:0 0 12px">從舊 GitHub 網址或舊 iPhone 主畫面 App 搬移錯題、作答紀錄與學習時間，會與現有紀錄安全合併。</p><button type="button" id="openMigrateImportBtn" class="vc-feedback-test" style="min-height:44px;font-weight:700">匯入舊網址紀錄</button></section><section id="vcFormatSettings" aria-labelledby="vcFormatHeading"><h4 id="vcFormatHeading">格式化網站資料</h4><p>清除這個瀏覽器的學習紀錄與設定，恢復初始狀態。</p><button type="button" id="resetAiHistoryBtn" aria-haspopup="dialog" aria-controls="vcFormatDialog" aria-label="格式化 VOCAB CLASH 所有本機資料">格式化</button><p id="vcFormatLock" role="status" hidden></p></section><button class="vc-primary" id="saveSettingsBtn" onclick="saveConnectionSettings()" type="button">完成</button></div></dialog>
 <dialog aria-labelledby="leaveConfirmTitle" id="leaveConfirmDialog"><h3 id="leaveConfirmTitle">確定離開對戰？</h3><p>離開後這局就會結束，不計勝負。</p><div><button id="cancelLeaveBtn" onclick="cancelLeaveToLobby()" type="button">繼續對戰</button><button id="confirmLeaveBtn" onclick="confirmLeaveToLobby()" type="button">返回大廳</button></div></dialog>
 <footer class="vc-footer">VOCAB CLASH<span>單字、片語與流行語</span></footer>
 <dialog aria-labelledby="wrongBookTitle" id="wrongBookDialog">
@@ -874,7 +874,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
-<script src="./js/vocab-bank.js?v=vc-r6"></script><script>/* Vocab Clash v4 - shared authoritative game engine. */
+<script src="./js/vocab-bank.js?v=vc-r7"></script><script>/* Vocab Clash v4 - shared authoritative game engine. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./bank.generated'));
   else root.VocabCore = factory(root.VocabBank);
@@ -1689,7 +1689,7 @@ function question(q){
 return Object.freeze({question,category,isSlang,knownEntry,chinesePrompt,posLabels});
 });
 </script>
-<script src="./js/vocab-lexicon.js?v=vc-r6"></script><script src="./js/vocab-analytics.js?v=vc-r6" defer></script><script src="./js/vocab-qr.js?v=vc-r6" defer></script><script src="./js/vocab-room-invite.js?v=vc-r6" defer></script><script src="./js/vocab-migrate.js?v=vc-r6" defer></script><script>
+<script src="./js/vocab-lexicon.js?v=vc-r7"></script><script src="./js/vocab-analytics.js?v=vc-r7" defer></script><script src="./js/vocab-qr.js?v=vc-r7" defer></script><script src="./js/vocab-room-invite.js?v=vc-r7" defer></script><script src="./js/vocab-migrate.js?v=vc-r7" defer></script><script>
 
 (function(root,factory){
  if(typeof module==='object'&&module.exports)module.exports=factory(require('./lexicon.generated'));
@@ -2543,6 +2543,7 @@ $('exportWrongBtn').onclick=async()=>{
 };
 $('importWrongBtn').onclick=()=>{$('wrongImportFile').value='';$('wrongImportFile').click();};
 async function importRaw(raw){
+ if(window.VocabMigrate?.importFromText&&(typeof raw==='string'&&(/^\s*VC-MIGRATE-V1:/i.test(raw)||raw.includes('"vocab-clash-migration"')))){try{await window.VocabMigrate.importFromText(raw);return;}catch(_){message('搬家紀錄格式無效，請重新複製或下載。');return;}}
  try{W.parseBackup(raw);const backup=JSON.parse(raw);let attempts=[];if(backup.progress){if(backup.progress.version!==1)throw Error('Unsupported progress backup');attempts=progress.validateImport(backup.progress.attempts);if(progress.cache.size+attempts.filter(e=>!progress.cache.has(e.id)).length>G.MAX_EVENTS)throw Error('Too many attempts');}let matches=[];if(backup.aiHistory){if(backup.aiHistory.version!==1)throw Error('Unsupported AI history');matches=window.VocabAIHistory.validateImport(backup.aiHistory.matches);}if(backup.usageTime)window.VocabUsage.validateBackup(backup.usageTime);await book.import(raw);await progress.import(attempts);await window.VocabAIHistory.import(matches);if(backup.usageTime)await window.VocabUsage.import(backup.usageTime);await reload();message('備份已匯入，重複紀錄不會算兩次。');}
  catch(_){message('無法匯入：請選擇本遊戲匯出的 JSON 備份（32 MB 以內）。');}
 }
@@ -4726,7 +4727,7 @@ const TEXT={"retry": "\u518d\u8a66\u4e00\u6b21", "error": "\u9019\u6b21\u6c92\u6
 let ready=false,decided=false,checking=false,stopped=false,launching=false,returnFocus=null;
 let timer=0,observer=null,reason='loading';
 const params=new URLSearchParams(location.search);
-const bypass=params.has('room')||params.has('migrate')||params.get('vc-test')==='1'||params.get('vc-quick')==='1'||
+const bypass=params.has('room')||params.has('migrate')||/^#vc-migrate(?:-raw)?=/.test(location.hash)||params.get('vc-test')==='1'||params.get('vc-quick')==='1'||
  !!d.querySelector('meta[name="vocab-manual-test"],meta[name="vocab-quick-test"]');
 function remembered(){for(const name of ['localStorage','sessionStorage'])try{if(root[name].getItem(FLAG)==='1')return true;}catch(_){}return false;}
 function remember(){if(stopped||root.VocabFullReset?.active)return;for(const name of ['localStorage','sessionStorage'])try{root[name].setItem(FLAG,'1');}catch(_){};}

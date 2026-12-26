@@ -1,17 +1,17 @@
 /* VOCAB CLASH offline shell & asset cache */
 'use strict';
 
-const CACHE_NAME = 'vocab-clash-shell-v6';
+const CACHE_NAME = 'vocab-clash-shell-v7';
 const CORE_ASSETS = [
   './',
   './index.html',
   './site.webmanifest?v=vc-app-identity-r3',
-  './js/vocab-bank.js?v=vc-r6',
-  './js/vocab-lexicon.js?v=vc-r6',
-  './js/vocab-analytics.js?v=vc-r6',
-  './js/vocab-qr.js?v=vc-r6',
-  './js/vocab-room-invite.js?v=vc-r6',
-  './js/vocab-migrate.js?v=vc-r6',
+  './js/vocab-bank.js?v=vc-r7',
+  './js/vocab-lexicon.js?v=vc-r7',
+  './js/vocab-analytics.js?v=vc-r7',
+  './js/vocab-qr.js?v=vc-r7',
+  './js/vocab-room-invite.js?v=vc-r7',
+  './js/vocab-migrate.js?v=vc-r7',
   './icons/vocab-app-r2-192.png',
   './icons/vocab-tab-r2-16.png',
   './icons/vocab-tab-r2-32.png',
