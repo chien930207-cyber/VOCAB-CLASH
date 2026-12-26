@@ -26,15 +26,18 @@
     :root{color-scheme:dark}
     *{box-sizing:border-box}
     body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 10%,#0e2240 0%,#020617 65%);color:#f1f5f9;font-family:'Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif}
-    .card{width:min(460px,100%);background:rgba(15,23,42,.92);border:1px solid #164e63;border-radius:24px;padding:30px 24px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+    .card{width:min(460px,100%);background:rgba(15,23,42,.92);border:1px solid #164e63;border-radius:24px;padding:28px 22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.55)}
     .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:#083344;border:1px solid #155e75;color:#67e8f9;font-size:12px;font-weight:700;margin-bottom:14px}
     .logo{font-size:28px;font-weight:900;letter-spacing:.04em;margin:0 0 8px;background:linear-gradient(90deg,#22d3ee,#a5f3fc,#fb7185);-webkit-background-clip:text;background-clip:text;color:transparent}
     h1{font-size:21px;font-weight:800;margin:0 0 10px;line-height:1.4}
     p{font-size:14px;line-height:1.7;color:#cbd5e1;margin:0 0 14px}
-    .dest{display:inline-block;padding:4px 10px;border-radius:8px;background:#020617;border:1px solid #334155;color:#67e8f9;font-family:ui-monospace,Consolas,monospace;font-size:13px;font-weight:700}
-    .summary{margin:16px 0 18px;padding:14px;border-radius:14px;background:#020617;border:1px solid #1e293b;text-align:left;font-size:13px;line-height:1.7;color:#e2e8f0}
+    .dest{display:inline-block;padding:3px 9px;border-radius:8px;background:#020617;border:1px solid #334155;color:#67e8f9;font-family:ui-monospace,Consolas,monospace;font-size:13px;font-weight:700}
+    .summary{margin:14px 0 16px;padding:14px;border-radius:14px;background:#020617;border:1px solid #1e293b;text-align:left;font-size:13px;line-height:1.7;color:#e2e8f0}
     .summary strong{color:#67e8f9}
     .summary .muted{color:#94a3b8;font-size:12px;margin-top:4px;display:block}
+    .steps{margin:10px 0 0;padding-left:20px;color:#cbd5e1;font-size:13px;line-height:1.7}
+    .steps li{margin-bottom:4px}
+    .steps strong{color:#f8fafc}
     .actions{display:flex;flex-direction:column;gap:10px;margin-top:16px}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:11px 16px;border-radius:14px;border:1px solid #334155;background:#1e293b;color:#f1f5f9;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .12s,border-color .15s,opacity .15s}
     .btn:hover{border-color:#22d3ee}
@@ -45,6 +48,7 @@
     .status{margin:14px 0 0;padding:11px 12px;border-radius:12px;background:#083344;border:1px solid #155e75;color:#ecfeff;font-size:13px;line-height:1.6}
     .status.ok{background:#022c22;border-color:#10b981;color:#a7f3d0}
     .status.warn{background:#451a03;border-color:#d97706;color:#fde68a}
+    #manualCodeBox{width:100%;min-height:80px;margin-top:10px;padding:10px;border-radius:12px;border:1px solid #334155;background:#020617;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:11px;line-height:1.4;resize:vertical}
     .spinner{width:30px;height:30px;margin:14px auto;border:3px solid #1e293b;border-top-color:#22d3ee;border-radius:50%;animation:spin .8s linear infinite}
     @keyframes spin{to{transform:rotate(360deg)}}
     .note{margin-top:16px;font-size:12px;color:#64748b;line-height:1.6}
@@ -60,6 +64,7 @@
     <div class="spinner" id="loader"></div>
     <div class="summary" id="summaryBox" hidden></div>
     <div class="actions" id="actions"></div>
+    <textarea id="manualCodeBox" readonly hidden aria-label="手動複製搬家代碼"></textarea>
     <div class="status" id="statusBox" hidden></div>
     <div class="note" id="footNote">舊網址上的本機資料不會被刪除，搬移過程只在你的瀏覽器中進行，不會上傳到任何伺服器。</div>
   </main>
@@ -71,6 +76,7 @@
     const DEFAULT_TARGET = 'https://vocab-clash.pages.dev';
     const APP_ID = 'vocab-clash-migration';
     const VERSION = 1;
+    const CODE_PREFIX = 'VC-MIGRATE-V1:';
     const SKIP_KEYS = new Set(['vocab-clash-format-signal-v1']);
     const DB_SPECS = [
       { name: 'vocab-clash-learning-v1', store: 'words' },
@@ -84,6 +90,7 @@
 
     const params = new URLSearchParams(location.search);
     const isLocal = location.hostname === '127.0.0.1' || location.hostname === 'localhost';
+    const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
     let targetOrigin = DEFAULT_TARGET;
     if (isLocal && params.has('target')) {
       try {
@@ -95,7 +102,8 @@
     }
 
     const $ = id => document.getElementById(id);
-    $('destLabel').textContent = new URL(targetOrigin).host;
+    const targetHost = new URL(targetOrigin).host;
+    $('destLabel').textContent = targetHost;
 
     function buildTargetUrl(extraParams) {
       const u = new URL('/', targetOrigin);
@@ -153,8 +161,6 @@
           resolve(val);
         };
         try {
-          // Use open(name) without version so we never accidentally create empty DBs
-          // unless they already exist; if missing, upgrade creates nothing and we abort.
           let existed = true;
           const req = window.indexedDB.open(spec.name);
           req.onupgradeneeded = () => {
@@ -194,6 +200,17 @@
       });
     }
 
+    async function encodeGzipBase64Url(obj) {
+      if (typeof CompressionStream !== 'function') return null;
+      const json = JSON.stringify(obj);
+      const cs = new CompressionStream('gzip');
+      const stream = new Blob([json]).stream().pipeThrough(cs);
+      const buf = new Uint8Array(await new Response(stream).arrayBuffer());
+      let bin = '';
+      for (let i = 0; i < buf.length; i += 1) bin += String.fromCharCode(buf[i]);
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
     async function collectPayload() {
       const ls = {};
       try {
@@ -227,8 +244,20 @@
         databases
       };
 
+      const hasData = words > 0 || attempts > 0 || matches > 0 || totalMs > 0 || hasNamedSettings;
+      let transferCode = '';
+      let gzipEncoded = '';
+      if (hasData) {
+        try {
+          gzipEncoded = await encodeGzipBase64Url(payload);
+        } catch (_) {}
+        transferCode = gzipEncoded ? (CODE_PREFIX + gzipEncoded) : JSON.stringify(payload);
+      }
+
       return {
         payload,
+        transferCode,
+        gzipEncoded,
         stats: {
           words,
           attempts,
@@ -236,7 +265,7 @@
           totalMs,
           lsCount: Object.keys(ls).length,
           nickname: ls['vc2-name'] || '',
-          hasData: words > 0 || attempts > 0 || matches > 0 || totalMs > 0 || hasNamedSettings
+          hasData
         }
       };
     }
@@ -253,15 +282,22 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    async function encodeGzipBase64Url(obj) {
-      if (typeof CompressionStream !== 'function') return null;
-      const json = JSON.stringify(obj);
-      const cs = new CompressionStream('gzip');
-      const stream = new Blob([json]).stream().pipeThrough(cs);
-      const buf = new Uint8Array(await new Response(stream).arrayBuffer());
-      let bin = '';
-      for (let i = 0; i < buf.length; i += 1) bin += String.fromCharCode(buf[i]);
-      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    function copyTextSyncFallback(text) {
+      const box = $('manualCodeBox');
+      box.value = text;
+      box.hidden = false;
+      box.focus();
+      box.select();
+      try {
+        box.setSelectionRange(0, text.length);
+        return document.execCommand('copy');
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
     }
 
     function renderNoData() {
@@ -271,7 +307,7 @@
       $('headline').textContent = 'VOCAB CLASH 已搬家至新網址';
       $('subtext').innerHTML = hasRoom
         ? '偵測到對戰房間邀請，正在為你自動前往新網址…'
-        : '本機沒有偵測到舊紀錄，將在 <strong id="countdown">' + remaining + '</strong> 秒後自動前往 <span class="dest">' + new URL(targetOrigin).host + '</span>。';
+        : '本機沒有偵測到舊紀錄，將在 <strong id="countdown">' + remaining + '</strong> 秒後自動前往 <span class="dest">' + escapeHtml(targetHost) + '</span>。';
 
       const go = document.createElement('a');
       go.className = 'btn primary';
@@ -294,11 +330,44 @@
       }, 1000);
     }
 
+    function makeCopyButton(transferCode, label, isPrimary) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'copyCodeBtn';
+      btn.className = isPrimary ? 'btn primary' : 'btn';
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        let copied = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          // Call synchronously inside click handler for iOS Safari gesture preservation
+          navigator.clipboard.writeText(transferCode).then(() => {
+            btn.textContent = '✅ 已複製搬家代碼';
+            setStatus('✅ 已複製搬家代碼！現在請切換到新的 ' + targetHost + ' 主畫面 App → 右上角「設定」→「匯入舊網址紀錄」→ 貼上即可。', 'ok');
+          }).catch(() => {
+            const ok = copyTextSyncFallback(transferCode);
+            if (ok) {
+              btn.textContent = '✅ 已複製搬家代碼';
+              setStatus('✅ 已複製搬家代碼！請切換到新的 App →「設定」→「匯入舊網址紀錄」→ 貼上即可。', 'ok');
+            } else {
+              setStatus('請長按下方的搬家代碼文字框，選「全選」→「拷貝」，再貼到新 App 的「設定 → 匯入舊網址紀錄」。', 'warn');
+            }
+          });
+          return;
+        }
+        copied = copyTextSyncFallback(transferCode);
+        if (copied) {
+          btn.textContent = '✅ 已複製搬家代碼';
+          setStatus('✅ 已複製搬家代碼！請切換到新的 App →「設定」→「匯入舊網址紀錄」→ 貼上即可。', 'ok');
+        } else {
+          setStatus('請長按下方的搬家代碼文字框，選「全選」→「拷貝」，再貼到新 App 的「設定 → 匯入舊網址紀錄」。', 'warn');
+        }
+      });
+      return btn;
+    }
+
     function renderWithData(collected) {
-      const { payload, stats } = collected;
+      const { payload, transferCode, gzipEncoded, stats } = collected;
       $('loader').hidden = true;
-      $('headline').textContent = 'VOCAB CLASH 已搬家至新網址';
-      $('subtext').innerHTML = '偵測到你在舊網址有單字記憶，建議點擊下方按鈕一鍵帶去 <span class="dest">' + new URL(targetOrigin).host + '</span>。';
 
       const parts = [];
       if (stats.words > 0) parts.push('<strong>' + stats.words + '</strong> 個收藏／錯題');
@@ -309,15 +378,6 @@
 
       const summary = $('summaryBox');
       summary.hidden = false;
-      summary.innerHTML =
-        '<div>偵測到本機舊紀錄：' + (parts.length ? parts.join('・') : '個人設定與偏好') + '</div>' +
-        (stats.nickname ? '<span class="muted">玩家暱稱：' + stats.nickname.replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c])) + '</span>' : '');
-
-      const migrateBtn = document.createElement('button');
-      migrateBtn.type = 'button';
-      migrateBtn.id = 'migrateBtn';
-      migrateBtn.className = 'btn primary';
-      migrateBtn.textContent = '一鍵帶著單字紀錄前往新網址';
 
       const downloadBtn = document.createElement('button');
       downloadBtn.type = 'button';
@@ -329,6 +389,42 @@
       directLink.id = 'directLink';
       directLink.className = 'btn ghost';
       directLink.href = buildTargetUrl();
+
+      downloadBtn.addEventListener('click', () => {
+        downloadJson(payload);
+        setStatus('已下載 vocab-clash-migration.json，打開新 App →「設定」→「匯入舊網址紀錄」→ 選擇這個檔案即可。', 'ok');
+      });
+
+      if (isStandalone) {
+        $('headline').textContent = '請用搬家代碼把紀錄帶到新 App';
+        $('subtext').innerHTML = '偵測到你正在用主畫面 App 開啟（iOS 會隔離舊 App、瀏覽器與新 App 的紀錄），照下面 3 步就能完整搬過去：';
+        summary.innerHTML =
+          '<div>偵測到本機舊紀錄：' + (parts.length ? parts.join('・') : '個人設定與偏好') + '</div>' +
+          (stats.nickname ? '<span class="muted">玩家暱稱：' + escapeHtml(stats.nickname) + '</span>' : '') +
+          '<ol class="steps">' +
+            '<li>點下方「<strong>① 複製搬家代碼</strong>」（或下載 .json 檔）</li>' +
+            '<li>打開新的 <strong>' + escapeHtml(targetHost) + '</strong> 主畫面 App</li>' +
+            '<li>在新 App 點「<strong>設定</strong>」→「<strong>匯入舊網址紀錄</strong>」→ 貼上即可</li>' +
+          '</ol>';
+        const copyBtn = makeCopyButton(transferCode, '① 複製搬家代碼', true);
+        directLink.textContent = '前往新網址（建立新主畫面 App）';
+        $('actions').replaceChildren(copyBtn, downloadBtn, directLink);
+        return;
+      }
+
+      $('headline').textContent = 'VOCAB CLASH 已搬家至新網址';
+      $('subtext').innerHTML = '偵測到你在舊網址有單字記憶，建議點擊下方按鈕一鍵帶去 <span class="dest">' + escapeHtml(targetHost) + '</span>。';
+      summary.innerHTML =
+        '<div>偵測到本機舊紀錄：' + (parts.length ? parts.join('・') : '個人設定與偏好') + '</div>' +
+        (stats.nickname ? '<span class="muted">玩家暱稱：' + escapeHtml(stats.nickname) + '</span>' : '');
+
+      const migrateBtn = document.createElement('button');
+      migrateBtn.type = 'button';
+      migrateBtn.id = 'migrateBtn';
+      migrateBtn.className = 'btn primary';
+      migrateBtn.textContent = '一鍵帶著單字紀錄前往新網址';
+
+      const copyBtn = makeCopyButton(transferCode, '複製搬家代碼（搬進 iPhone 主畫面 App）', false);
       directLink.textContent = '不搬移紀錄，直接前往新網址';
 
       let popup = null;
@@ -355,7 +451,7 @@
             setStatus('✅ 紀錄已成功搬移至新網址！舊網址的資料仍保留在本機備份。', 'ok');
           } else {
             migrateBtn.disabled = false;
-            setStatus('搬移時發生問題，建議改用「下載完整紀錄檔（.json）」，再到新網址匯入。', 'warn');
+            setStatus('搬移時發生問題，建議改用「複製搬家代碼」或「下載完整紀錄檔（.json）」，再到新網址匯入。', 'warn');
           }
         }
       });
@@ -367,23 +463,16 @@
         }
         payloadSent = false;
         const url = buildTargetUrl({ migrate: '1' });
-        // MUST call window.open synchronously inside click handler (no await before this)
         popup = window.open(url, 'vocab_clash_migrate');
         if (!popup) {
-          setStatus('瀏覽器擋住了新視窗，正在嘗試改用壓縮網址自動搬移…', 'warn');
-          encodeGzipBase64Url(payload).then(encoded => {
-            if (encoded && encoded.length <= 32000) {
-              location.href = buildTargetUrl() + '#vc-migrate=' + encoded;
-            } else {
-              setStatus('紀錄較大無法透過網址直接帶過去，請先點「下載完整紀錄檔（.json）」，再前往新網址匯入。', 'warn');
-              directLink.href = buildTargetUrl({ migrate: 'file' });
-              directLink.textContent = '前往新網址並匯入 .json 紀錄檔';
-            }
-          }).catch(() => {
-            setStatus('請先點「下載完整紀錄檔（.json）」，再前往新網址匯入。', 'warn');
+          if (gzipEncoded && gzipEncoded.length <= 32000) {
+            setStatus('瀏覽器擋住了新視窗，正在改用壓縮網址自動搬移…', 'warn');
+            location.href = buildTargetUrl() + '#vc-migrate=' + gzipEncoded;
+          } else {
+            setStatus('瀏覽器擋住了新視窗，請改點「複製搬家代碼」或「下載完整紀錄檔（.json）」，再到新網址匯入。', 'warn');
             directLink.href = buildTargetUrl({ migrate: 'file' });
-            directLink.textContent = '前往新網址並匯入 .json 紀錄檔';
-          });
+            directLink.textContent = '前往新網址並匯入紀錄';
+          }
           return;
         }
         migrateBtn.disabled = true;
@@ -391,19 +480,12 @@
         setTimeout(() => {
           if (!handshakeDone) {
             migrateBtn.disabled = false;
-            setStatus('如果新視窗沒有自動完成，請改用「下載完整紀錄檔（.json）」，再到新網址匯入。', 'warn');
+            setStatus('如果新視窗沒有自動完成，請改用「複製搬家代碼」或「下載完整紀錄檔（.json）」，再到新網址匯入。', 'warn');
           }
         }, 12000);
       });
 
-      downloadBtn.addEventListener('click', () => {
-        downloadJson(payload);
-        setStatus('已下載 vocab-clash-migration.json，接下來點下方連結到新網址匯入即可。', 'ok');
-        directLink.href = buildTargetUrl({ migrate: 'file' });
-        directLink.textContent = '前往新網址並匯入 .json 紀錄檔';
-      });
-
-      $('actions').replaceChildren(migrateBtn, downloadBtn, directLink);
+      $('actions').replaceChildren(migrateBtn, copyBtn, downloadBtn, directLink);
     }
 
     cleanupOldServiceWorker();
