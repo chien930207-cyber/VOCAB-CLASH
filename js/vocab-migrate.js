@@ -20,10 +20,10 @@
     { name: 'vocab-clash-learning-v1', store: 'words', version: 1, mode: 'words' },
     { name: 'vocab-clash-progress-v1', store: 'attempts', version: 1, mode: 'put' },
     { name: 'vocab-clash-ai-history-v1', store: 'matches', version: 1, mode: 'put' },
-    { name: 'vocab-clash-daily-usage-v1', store: 'days', version: 1, mode: 'put' },
+    { name: 'vocab-clash-daily-usage-v1', store: 'days', version: 1, mode: 'days' },
     { name: 'vocab-clash-usage-time-v1', store: 'totals', version: 1, mode: 'totals' },
-    { name: 'vocab-clash-library-discovery-v1', store: 'state', version: 1, mode: 'put' },
-    { name: 'vocab-clash-first-match-v1', store: 'state', version: 1, mode: 'put' }
+    { name: 'vocab-clash-library-discovery-v1', store: 'state', version: 1, mode: 'discovery' },
+    { name: 'vocab-clash-first-match-v1', store: 'state', version: 1, mode: 'firstMatch' }
   ];
 
   function isLocalHost(hostname) {
@@ -79,38 +79,80 @@
     });
   }
 
+  function mergeRecordByMode(mode, existing, incoming) {
+    if (!existing) return incoming;
+    if (mode === 'words' && root.VocabWrongBook?.mergeRecord) {
+      try {
+        return root.VocabWrongBook.mergeRecord(existing, incoming);
+      } catch (_) {
+        return incoming;
+      }
+    }
+    if (mode === 'totals') {
+      const exMs = Number(existing.totalMs) || 0;
+      const inMs = Number(incoming.totalMs) || 0;
+      const exLeg = Number(existing.legacyForegroundMs) || 0;
+      const inLeg = Number(incoming.legacyForegroundMs) || 0;
+      const next = exMs >= inMs ? { ...existing } : { ...incoming };
+      next.totalMs = Math.max(exMs, inMs);
+      next.legacyForegroundMs = Math.max(exLeg, inLeg);
+      next.through = Math.max(Number(existing.through) || 0, Number(incoming.through) || 0);
+      return next;
+    }
+    if (mode === 'days') {
+      return {
+        ...existing,
+        ...incoming,
+        id: existing.id,
+        elapsed: Math.min(600000, Math.max(Number(existing.elapsed) || 0, Number(incoming.elapsed) || 0)),
+        through: Math.max(Number(existing.through) || 0, Number(incoming.through) || 0),
+        lastPromptAt: Math.max(Number(existing.lastPromptAt) || 0, Number(incoming.lastPromptAt) || 0),
+        shown: {
+          share: !!(existing.shown?.share || incoming.shown?.share),
+          install: !!(existing.shown?.install || incoming.shown?.install)
+        }
+      };
+    }
+    if (mode === 'discovery') {
+      const exM = Array.isArray(existing.matches) ? existing.matches : [];
+      const inM = Array.isArray(incoming.matches) ? incoming.matches : [];
+      const matches = [...new Set(exM.concat(inM).filter(x => typeof x === 'string' && x && x.length <= 180))].slice(0, 2);
+      return {
+        ...existing,
+        ...incoming,
+        id: existing.id,
+        matches,
+        visited: !!(existing.visited || incoming.visited),
+        shown: !!(existing.shown || incoming.shown),
+        at: Math.max(Number(existing.at) || 0, Number(incoming.at) || 0)
+      };
+    }
+    if (mode === 'firstMatch') {
+      const exDone = existing.status === 'seen' || existing.status === 'existing';
+      const inDone = incoming.status === 'seen' || incoming.status === 'existing';
+      if (exDone) return existing;
+      if (inDone) return incoming;
+      return existing;
+    }
+    return incoming;
+  }
+
   function writeStoreRecords(spec, records) {
     if (!Array.isArray(records) || !records.length) return Promise.resolve(0);
+    const capped = records.slice(0, 25000);
     return openDB(spec).then(db => new Promise((resolve, reject) => {
       let count = 0;
       const tx = db.transaction(spec.store, 'readwrite');
       const store = tx.objectStore(spec.store);
+      const needsMerge = spec.mode !== 'put';
 
-      for (const incoming of records) {
-        if (!incoming || typeof incoming !== 'object' || incoming.id == null) continue;
-        if (spec.mode === 'words' || spec.mode === 'totals') {
+      for (const incoming of capped) {
+        if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) continue;
+        if (typeof incoming.id !== 'string' || !incoming.id || incoming.id.length > 220) continue;
+        if (needsMerge) {
           const getReq = store.get(incoming.id);
           getReq.onsuccess = () => {
-            const existing = getReq.result;
-            let next = incoming;
-            if (existing) {
-              if (spec.mode === 'words' && root.VocabWrongBook?.mergeRecord) {
-                try {
-                  next = root.VocabWrongBook.mergeRecord(existing, incoming);
-                } catch (_) {
-                  next = incoming;
-                }
-              } else if (spec.mode === 'totals') {
-                const exMs = Number(existing.totalMs) || 0;
-                const inMs = Number(incoming.totalMs) || 0;
-                const exLeg = Number(existing.legacyForegroundMs) || 0;
-                const inLeg = Number(incoming.legacyForegroundMs) || 0;
-                next = exMs >= inMs ? { ...existing } : { ...incoming };
-                if (typeof next.legacyForegroundMs === 'number' || exLeg || inLeg) {
-                  next.legacyForegroundMs = Math.max(exLeg, inLeg);
-                }
-              }
-            }
+            const next = mergeRecordByMode(spec.mode, getReq.result, incoming);
             try {
               store.put(next);
               count += 1;
@@ -159,6 +201,10 @@
       for (const [k, v] of Object.entries(payload.localStorage)) {
         if (!ownsKey(k) || typeof v !== 'string') continue;
         try {
+          if (k === 'vc2-name') {
+            const curName = root.localStorage.getItem('vc2-name') || '';
+            if (curName && !/^Player_\d{4}$/.test(curName)) continue;
+          }
           root.localStorage.setItem(rewriteNamespaceKey(k), v);
           localStorageKeys += 1;
         } catch (_) {}
@@ -233,6 +279,13 @@
   }
 
   function saveDoneAndReload(stats) {
+    try {
+      root.VocabAnalytics?.track?.('migration_complete', {
+        words: stats.words || 0,
+        attempts: stats.attempts || 0,
+        matches: stats.matches || 0
+      });
+    } catch (_) {}
     try {
       root.sessionStorage.setItem(DONE_SESSION_KEY, JSON.stringify(stats));
     } catch (_) {}

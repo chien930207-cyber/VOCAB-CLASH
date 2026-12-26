@@ -1,6 +1,6 @@
 /* Study metadata only. Existing prompts, translations and correct options are unchanged. */
 (function(root,factory){
- if(typeof module==='object'&&module.exports)module.exports=factory(require('./bank.generated'));
+ if(typeof module==='object'&&module.exports)module.exports=factory(require('./vocab-bank'));
  else root.VocabLexicon=factory(root.VocabBank);
 })(typeof globalThis!=='undefined'?globalThis:this,function(bank){
  'use strict';
@@ -8,9 +8,9 @@
  const normalize=w=>String(w||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'');
  const entries=new Map();let n=0;
  for(const [tier,groups] of Object.entries(bank.LEXEME_GROUPS))for(const group of groups){
-  const q=group[0],a=annotations[n++];
-  entries.set(normalize(q.lexeme),Object.freeze({id:normalize(q.lexeme),word:q.lexeme,meaning:q.meaning,
-   gloss:group[2].word,pos:a[0],level:a[1],kind:tier==='idioms'?'phrase':tier==='slang'?'slang':'word',
+  const lex=group.lexeme!==undefined?group.lexeme:group[0].lexeme,mng=group.meaning!==undefined?group.meaning:group[0].meaning,gls=group.gloss!==undefined?group.gloss:group[2].word,a=annotations[n++];
+  entries.set(normalize(lex),Object.freeze({id:normalize(lex),word:lex,meaning:mng,
+   gloss:gls,pos:a[0],level:a[1],kind:tier==='idioms'?'phrase':tier==='slang'?'slang':'word',
    tier,source:'built-in',annotation:'editorial-sense'}));
  }
  function lookup(word){return entries.get(normalize(word))||null;}

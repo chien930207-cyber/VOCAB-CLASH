@@ -1,17 +1,18 @@
 /* VOCAB CLASH offline shell & asset cache */
 'use strict';
 
-const CACHE_NAME = 'vocab-clash-shell-v7';
+const CACHE_NAME = 'vocab-clash-shell-v8';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './css/vocab-clash.css?v=vc-r8',
   './site.webmanifest?v=vc-app-identity-r3',
-  './js/vocab-bank.js?v=vc-r7',
-  './js/vocab-lexicon.js?v=vc-r7',
-  './js/vocab-analytics.js?v=vc-r7',
-  './js/vocab-qr.js?v=vc-r7',
-  './js/vocab-room-invite.js?v=vc-r7',
-  './js/vocab-migrate.js?v=vc-r7',
+  './js/vocab-bank.js?v=vc-r8',
+  './js/vocab-lexicon.js?v=vc-r8',
+  './js/vocab-analytics.js?v=vc-r8',
+  './js/vocab-qr.js?v=vc-r8',
+  './js/vocab-room-invite.js?v=vc-r8',
+  './js/vocab-migrate.js?v=vc-r8',
   './icons/vocab-app-r2-192.png',
   './icons/vocab-tab-r2-16.png',
   './icons/vocab-tab-r2-32.png',
@@ -46,7 +47,7 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith('/logo-check.html') || url.pathname.endsWith('/api/config')) return;
+  if (url.pathname.endsWith('/api/config')) return;
 
   const isDocument = req.mode === 'navigate' || req.destination === 'document' || url.pathname.endsWith('.html');
 
@@ -65,7 +66,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  if (url.pathname.endsWith('.js')) {
+  if (url.pathname.endsWith('.js') || url.pathname.endsWith('.css')) {
     event.respondWith(
       caches.open(CACHE_NAME).then(cache =>
         cache.match(req).then(hit => {

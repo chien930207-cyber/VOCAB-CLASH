@@ -172,7 +172,8 @@
     '<label class="vc-join-label" for="vcInviteNickname">你的暱稱</label>' +
     '<input type="text" id="vcInviteNickname" maxlength="12" autocomplete="nickname" placeholder="輸入對戰暱稱">' +
     '<button type="button" class="vc-invite-primary vc-invite-full" id="vcInviteJoinBtn">立即加入對戰</button>' +
-    '<button type="button" class="vc-invite-link-btn" id="vcInviteDismissBtn">先看大廳</button>';
+    '<button type="button" class="vc-invite-link-btn" id="vcInviteDismissBtn">先看大廳</button>' +
+    '<p class="vc-invite-dialog-sub" style="margin-top:10px;font-size:12px;opacity:.85">已裝桌面 App？直接打開 App 輸入上方房號加入，單字紀錄會繼續累積在同一處。</p>';
   doc.body.append(joinDialog);
 
   bindBackdropClose(shareDialog);
@@ -446,6 +447,7 @@
 
   // Friend Quick-Join Modal
   let inviteRoomCode = '';
+  let inviteLandTracked = false;
   function openJoinInvite(code) {
     const normalized = String(code || '').normalize('NFKC').trim();
     if (!validCode(normalized)) {
@@ -460,6 +462,7 @@
     if ($('joinRoomCodeInput')) $('joinRoomCodeInput').value = normalized;
     joinDialog.showModal();
     $('vcInviteJoinBtn').focus({ preventScroll: true });
+    if (!inviteLandTracked) { inviteLandTracked = true; track('invite_land'); }
     return true;
   }
 
