@@ -1,11 +1,11 @@
 /* VOCAB CLASH offline shell & asset cache */
 'use strict';
 
-const CACHE_NAME = 'vocab-clash-shell-v8';
+const CACHE_NAME = 'vocab-clash-shell-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './css/vocab-clash.css?v=vc-r8',
+  './css/vocab-clash.css?v=vc-r9',
   './site.webmanifest?v=vc-app-identity-r3',
   './js/vocab-bank.js?v=vc-r8',
   './js/vocab-lexicon.js?v=vc-r8',
