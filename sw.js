@@ -1,18 +1,17 @@
 /* VOCAB CLASH offline shell & asset cache */
 'use strict';
 
-const CACHE_NAME = 'vocab-clash-shell-v9';
+const CACHE_NAME = 'vocab-clash-shell-v10';
 const CORE_ASSETS = [
   './',
-  './index.html',
-  './css/vocab-clash.css?v=vc-r9',
+  './css/vocab-clash.css?v=vc-r10',
   './site.webmanifest?v=vc-app-identity-r3',
-  './js/vocab-bank.js?v=vc-r8',
+  './js/vocab-bank.js?v=vc-r10',
   './js/vocab-lexicon.js?v=vc-r8',
-  './js/vocab-analytics.js?v=vc-r8',
+  './js/vocab-analytics.js?v=vc-r10',
   './js/vocab-qr.js?v=vc-r8',
-  './js/vocab-room-invite.js?v=vc-r8',
-  './js/vocab-migrate.js?v=vc-r8',
+  './js/vocab-room-invite.js?v=vc-r10',
+  './js/vocab-migrate.js?v=vc-r10',
   './icons/vocab-app-r2-192.png',
   './icons/vocab-tab-r2-16.png',
   './icons/vocab-tab-r2-32.png',
@@ -55,13 +54,13 @@ self.addEventListener('fetch', event => {
     event.respondWith(
       fetch(req)
         .then(res => {
-          if (res && res.ok) {
+          if (res && res.ok && !res.redirected) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(req, copy)).catch(() => {});
+            caches.open(CACHE_NAME).then(cache => cache.put('./', copy)).catch(() => {});
           }
           return res;
         })
-        .catch(() => caches.match(req).then(hit => hit || caches.match('./index.html')))
+        .catch(() => caches.match('./').then(hit => hit || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } })))
     );
     return;
   }
@@ -75,7 +74,7 @@ self.addEventListener('fetch', event => {
               cache.put(req, res.clone()).catch(() => {});
             }
             return res;
-          }).catch(() => hit);
+          }).catch(() => hit || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }));
           if (hit) {
             event.waitUntil(network);
             return hit;
@@ -96,7 +95,7 @@ self.addEventListener('fetch', event => {
           caches.open(CACHE_NAME).then(cache => cache.put(req, copy)).catch(() => {});
         }
         return res;
-      });
+      }).catch(() => new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } }));
     })
   );
 });

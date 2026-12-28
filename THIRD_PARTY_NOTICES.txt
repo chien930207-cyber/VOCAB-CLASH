@@ -23,7 +23,7 @@ SOFTWARE.
 
 ------------------------------------------------------------------------
 
-PeerJS 1.5.5 (embedded inline for WebRTC peer-to-peer multiplayer rooms)
+PeerJS 1.5.5 (loaded dynamically from CDN with SRI SHA-384 verification for WebRTC peer-to-peer multiplayer rooms)
 Source: https://github.com/peers/peerjs
 
 MIT License

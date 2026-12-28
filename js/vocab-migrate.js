@@ -14,7 +14,8 @@
   const CODE_PREFIX = 'VC-MIGRATE-V1:';
   const PROD_SOURCE_ORIGIN = 'https://chien930207-cyber.github.io';
   const DONE_SESSION_KEY = 'vc-migrate-done';
-  const SKIP_KEYS = new Set(['vocab-clash-format-signal-v1']);
+  const SKIP_KEYS = new Set(['vocab-clash-format-signal-v1', 'vc2-relay']);
+  const MAX_DECOMPRESSED_BYTES = 16 * 1024 * 1024;
 
   const DB_SPECS = [
     { name: 'vocab-clash-learning-v1', store: 'words', version: 1, mode: 'words' },
@@ -36,7 +37,7 @@
     if (isLocalHost(root.location.hostname)) {
       try {
         const u = new URL(origin);
-        return u.protocol === 'http:' && (u.hostname === '127.0.0.1' || u.hostname === 'localhost');
+        return u.protocol === 'http:' && isLocalHost(u.hostname);
       } catch (_) {
         return false;
       }
@@ -79,15 +80,46 @@
     });
   }
 
-  function mergeRecordByMode(mode, existing, incoming) {
-    if (!existing) return incoming;
-    if (mode === 'words' && root.VocabWrongBook?.mergeRecord) {
-      try {
-        return root.VocabWrongBook.mergeRecord(existing, incoming);
-      } catch (_) {
-        return incoming;
-      }
+  function isValidWordShape(r) {
+    if (!r || typeof r !== 'object' || Array.isArray(r)) return false;
+    if (typeof r.word !== 'string' || !r.word.trim() || !Array.isArray(r.events)) return false;
+    if (root.VocabWrongBook?.validateRecord) {
+      try { root.VocabWrongBook.validateRecord(r); } catch (_) { return false; }
     }
+    return true;
+  }
+
+  function isValidAttemptOrMatch(modeName, r) {
+    if (!r || typeof r !== 'object' || Array.isArray(r)) return false;
+    if (modeName === 'vocab-clash-progress-v1') {
+      if (root.VocabProgress?.valid) {
+        try { root.VocabProgress.valid(r); return true; } catch (_) { return false; }
+      }
+      return typeof r.word === 'string' && typeof r.correct === 'boolean' && Number.isFinite(r.at);
+    }
+    if (modeName === 'vocab-clash-ai-history-v1') {
+      if (root.VocabAIHistory?.validateImport) {
+        try { root.VocabAIHistory.validateImport([r]); return true; } catch (_) { return false; }
+      }
+      return Number.isFinite(r.at || r.completedAt || r.finishedAt);
+    }
+    return true;
+  }
+
+  function mergeRecordByMode(mode, existing, incoming) {
+    if (mode === 'words') {
+      if (!isValidWordShape(incoming)) return existing || null;
+      if (!existing) return incoming;
+      if (root.VocabWrongBook?.mergeRecord) {
+        try {
+          return root.VocabWrongBook.mergeRecord(existing, incoming);
+        } catch (_) {
+          return existing;
+        }
+      }
+      return existing;
+    }
+    if (!existing) return incoming;
     if (mode === 'totals') {
       const exMs = Number(existing.totalMs) || 0;
       const inMs = Number(incoming.totalMs) || 0;
@@ -124,6 +156,7 @@
         matches,
         visited: !!(existing.visited || incoming.visited),
         shown: !!(existing.shown || incoming.shown),
+        shownAt: Math.max(Number(existing.shownAt) || 0, Number(incoming.shownAt) || 0),
         at: Math.max(Number(existing.at) || 0, Number(incoming.at) || 0)
       };
     }
@@ -153,16 +186,22 @@
           const getReq = store.get(incoming.id);
           getReq.onsuccess = () => {
             const next = mergeRecordByMode(spec.mode, getReq.result, incoming);
+            if (!next) return;
             try {
               store.put(next);
               count += 1;
             } catch (_) {}
           };
         } else {
-          try {
-            store.put(incoming);
-            count += 1;
-          } catch (_) {}
+          if (!isValidAttemptOrMatch(spec.name, incoming)) continue;
+          const getReq = store.get(incoming.id);
+          getReq.onsuccess = () => {
+            if (getReq.result) return;
+            try {
+              store.put(incoming);
+              count += 1;
+            } catch (_) {}
+          };
         }
       }
 
@@ -201,11 +240,28 @@
       for (const [k, v] of Object.entries(payload.localStorage)) {
         if (!ownsKey(k) || typeof v !== 'string') continue;
         try {
+          const destKey = rewriteNamespaceKey(k);
           if (k === 'vc2-name') {
             const curName = root.localStorage.getItem('vc2-name') || '';
             if (curName && !/^Player_\d{4}$/.test(curName)) continue;
+            root.localStorage.setItem(destKey, v);
+            localStorageKeys += 1;
+            continue;
           }
-          root.localStorage.setItem(rewriteNamespaceKey(k), v);
+          if (k === 'vc3-recent-lexemes') {
+            let exArr = [], inArr = [];
+            try { exArr = JSON.parse(root.localStorage.getItem(destKey) || '[]'); } catch (_) {}
+            try { inArr = JSON.parse(v); } catch (_) { continue; }
+            if (!Array.isArray(exArr)) exArr = [];
+            if (!Array.isArray(inArr)) continue;
+            const mergedArr = [...new Set(exArr.concat(inArr).filter(x => typeof x === 'string' && x && x.length <= 120))].slice(-40);
+            root.localStorage.setItem(destKey, JSON.stringify(mergedArr));
+            localStorageKeys += 1;
+            continue;
+          }
+          // Preserve existing user preferences; only fill keys that are not yet set locally.
+          if (root.localStorage.getItem(destKey) !== null) continue;
+          root.localStorage.setItem(destKey, v);
           localStorageKeys += 1;
         } catch (_) {}
       }
@@ -237,8 +293,16 @@
 
   function base64UrlToBytes(str) {
     const clean = str.replace(/\s+/g, '');
+    if (!clean || !/^[A-Za-z0-9\-_+=]+$/.test(clean)) {
+      throw new Error('搬家代碼格式錯誤，請確認是否完整複製（以 VC-MIGRATE-V1: 開頭）。');
+    }
     const padded = clean.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((clean.length + 3) % 4);
-    const bin = root.atob(padded);
+    let bin;
+    try {
+      bin = root.atob(padded);
+    } catch (_) {
+      throw new Error('搬家代碼格式錯誤，請確認是否完整複製（以 VC-MIGRATE-V1: 開頭）。');
+    }
     const out = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i += 1) out[i] = bin.charCodeAt(i);
     return out;
@@ -250,9 +314,36 @@
       throw new Error('此瀏覽器不支援解壓縮搬家代碼，請改用 .json 檔案匯入');
     }
     const ds = new root.DecompressionStream('gzip');
-    const stream = new Blob([bytes]).stream().pipeThrough(ds);
-    const text = await new Response(stream).text();
-    return JSON.parse(text);
+    const reader = new Blob([bytes]).stream().pipeThrough(ds).getReader();
+    const chunks = [];
+    let total = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        total += value.byteLength;
+        if (total > MAX_DECOMPRESSED_BYTES) {
+          try { await reader.cancel(); } catch (_) {}
+          throw new Error('搬家紀錄解壓後超過 16 MB 上限，已停止匯入。');
+        }
+        chunks.push(value);
+      }
+    } catch (err) {
+      if (err?.message?.includes('16 MB')) throw err;
+      throw new Error('搬家代碼無法解壓縮，請確認是否完整複製或改用 .json 檔案匯入。');
+    }
+    const merged = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      merged.set(c, offset);
+      offset += c.byteLength;
+    }
+    const text = new TextDecoder('utf-8').decode(merged);
+    try {
+      return JSON.parse(text);
+    } catch (_) {
+      throw new Error('搬家代碼內容損毀，請重新複製或改用 .json 檔案匯入。');
+    }
   }
 
   async function decodeTransferText(rawText) {
@@ -266,9 +357,17 @@
       return gunzipBase64UrlToJson(text.slice('#vc-migrate='.length));
     }
     if (text.startsWith('#vc-migrate-raw=')) {
-      return JSON.parse(decodeURIComponent(text.slice('#vc-migrate-raw='.length)));
+      try {
+        return JSON.parse(decodeURIComponent(text.slice('#vc-migrate-raw='.length)));
+      } catch (_) {
+        throw new Error('網址搬家紀錄格式無效，請改用搬家代碼或 .json 檔案匯入。');
+      }
     }
-    return JSON.parse(text);
+    try {
+      return JSON.parse(text);
+    } catch (_) {
+      throw new Error('搬家代碼或 JSON 檔案格式錯誤，請確認是否完整複製。');
+    }
   }
 
   function cleanRedirectUrl() {
@@ -304,7 +403,10 @@
     const style = doc.createElement('style');
     style.id = 'vc-migrate-style';
     style.textContent = [
-      '#vcMigrateOverlay{position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.92);backdrop-filter:blur(8px);display:grid;place-items:center;padding:20px;font-family:"Noto Sans TC",system-ui,sans-serif;color:#f1f5f9}',
+      '#vcMigrateOverlay{box-sizing:border-box;position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;border:0;z-index:9999;background:rgba(2,6,23,.92);backdrop-filter:blur(8px);padding:20px;font-family:"Noto Sans TC",system-ui,sans-serif;color:#f1f5f9}',
+      '#vcMigrateOverlay[open]{display:grid;place-items:center}',
+      '#vcMigrateOverlay:not([open]){display:none}',
+      '#vcMigrateOverlay::backdrop{background:rgba(2,6,23,.72)}',
       '#vcMigrateCard{width:min(440px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;background:#0f172a;border:1px solid #164e63;border-radius:20px;padding:26px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55)}',
       '#vcMigrateCard h2{margin:0 0 10px;font-size:20px;font-weight:800;color:#67e8f9}',
       '#vcMigrateCard p{margin:0 0 14px;font-size:14px;line-height:1.7;color:#cbd5e1}',
@@ -324,19 +426,44 @@
     doc.head.appendChild(style);
   }
 
+  function ensureOverlayDialog(isRouteMode) {
+    let overlay = doc.getElementById('vcMigrateOverlay');
+    if (!overlay || overlay.tagName !== 'DIALOG') {
+      overlay?.remove();
+      overlay = doc.createElement('dialog');
+      overlay.id = 'vcMigrateOverlay';
+      overlay.setAttribute('aria-labelledby', 'vcMigTitle');
+      overlay.innerHTML = '<div id="vcMigrateCard"></div>';
+      overlay.addEventListener('cancel', () => {
+        if (overlay.dataset.routeMode === '1') {
+          root.setTimeout(() => root.location.replace(cleanRedirectUrl()), 0);
+        } else {
+          root.setTimeout(() => removeOverlay(), 0);
+        }
+      });
+      doc.body.appendChild(overlay);
+    }
+    overlay.dataset.routeMode = isRouteMode ? '1' : '0';
+    if (typeof overlay.showModal === 'function') {
+      if (!overlay.open) {
+        try { overlay.showModal(); } catch (_) { overlay.setAttribute('open', ''); }
+      }
+    } else {
+      overlay.setAttribute('open', '');
+    }
+    return overlay;
+  }
+
   function removeOverlay() {
-    doc.getElementById('vcMigrateOverlay')?.remove();
+    const el = doc.getElementById('vcMigrateOverlay');
+    if (!el) return;
+    try { if (el.open && el.close) el.close(); } catch (_) {}
+    el.remove();
   }
 
   function showLoadingOverlay(title, message) {
     ensureStyles();
-    let overlay = doc.getElementById('vcMigrateOverlay');
-    if (!overlay) {
-      overlay = doc.createElement('div');
-      overlay.id = 'vcMigrateOverlay';
-      overlay.innerHTML = '<div id="vcMigrateCard"></div>';
-      doc.body.appendChild(overlay);
-    }
+    const overlay = ensureOverlayDialog(false);
     const card = overlay.querySelector('#vcMigrateCard');
     card.innerHTML = '<div class="vc-mig-spinner"></div><h2 id="vcMigTitle"></h2><p id="vcMigMsg"></p><div class="vc-mig-actions" id="vcMigActions"></div>';
     card.querySelector('#vcMigTitle').textContent = title;
@@ -346,23 +473,19 @@
   function openImportModal(options) {
     ensureStyles();
     const isRouteMode = !!options?.routeMode;
-    let overlay = doc.getElementById('vcMigrateOverlay');
-    if (!overlay) {
-      overlay = doc.createElement('div');
-      overlay.id = 'vcMigrateOverlay';
-      overlay.innerHTML = '<div id="vcMigrateCard"></div>';
-      doc.body.appendChild(overlay);
-    }
+    const overlay = ensureOverlayDialog(isRouteMode);
     const card = overlay.querySelector('#vcMigrateCard');
     card.replaceChildren();
 
     const title = doc.createElement('h2');
+    title.id = 'vcMigTitle';
     title.textContent = options?.title || '匯入舊網址的單字紀錄';
     const desc = doc.createElement('p');
     desc.textContent = options?.message || '貼上在舊 App 複製的「搬家代碼」，或選擇下載的 .json 紀錄檔；匯入會與現有紀錄安全合併。';
 
     const statusEl = doc.createElement('div');
     statusEl.id = 'vcMigStatus';
+    statusEl.setAttribute('role', 'alert');
     statusEl.hidden = true;
     const setStatus = text => {
       statusEl.textContent = text || '';
@@ -376,7 +499,7 @@
     pasteBtn.type = 'button';
     pasteBtn.id = 'vcMigPasteBtn';
     pasteBtn.className = 'vc-mig-btn primary';
-    pasteBtn.textContent = '一鍵從剪貼簿貼上並匯入';
+    pasteBtn.textContent = options?.prefillCode ? '確認並匯入此搬家紀錄' : '一鍵從剪貼簿貼上並匯入';
 
     const divLabel = doc.createElement('div');
     divLabel.className = 'vc-mig-divider';
@@ -387,6 +510,9 @@
     textarea.rows = 3;
     textarea.placeholder = '在此長按貼上 VC-MIGRATE-V1:... 搬家代碼';
     textarea.setAttribute('aria-label', '搬家代碼');
+    if (typeof options?.prefillCode === 'string' && options.prefillCode) {
+      textarea.value = options.prefillCode;
+    }
 
     const submitCodeBtn = doc.createElement('button');
     submitCodeBtn.type = 'button';
@@ -397,6 +523,7 @@
     const fileInput = doc.createElement('input');
     fileInput.type = 'file';
     fileInput.accept = '.json,application/json';
+    fileInput.setAttribute('aria-label', '選擇搬家紀錄 JSON 檔案');
     fileInput.hidden = true;
 
     const fileBtn = doc.createElement('button');
@@ -417,6 +544,7 @@
       } catch (err) {
         openImportModal({
           routeMode: isRouteMode,
+          prefillCode: raw,
           title: '匯入失敗',
           message: '請確認貼上的是完整的搬家代碼，或選擇 VOCAB CLASH 匯出的 .json 檔案。'
         });
@@ -429,6 +557,10 @@
     };
 
     pasteBtn.addEventListener('click', async () => {
+      if (options?.prefillCode && textarea.value.trim()) {
+        await runImport(textarea.value.trim());
+        return;
+      }
       if (root.navigator?.clipboard?.readText) {
         try {
           const text = await root.navigator.clipboard.readText();
@@ -600,16 +732,18 @@
     const hash = root.location.hash || '';
 
     if (hash.startsWith('#vc-migrate=') || hash.startsWith('#vc-migrate-raw=')) {
-      showLoadingOverlay('正在匯入搬家紀錄…', '請稍候，正在寫入本機資料庫。');
+      // Strip fragment immediately to avoid repeated prompt on reload and never auto-import without user consent.
       try {
-        await importFromText(hash);
-      } catch (_) {
-        openImportModal({
-          routeMode: true,
-          title: '網址匯入失敗',
-          message: '請改用搬家代碼或下載的 .json 檔案匯入，舊網址的紀錄不會遺失。'
-        });
-      }
+        const clean = new URL(root.location.href);
+        clean.hash = '';
+        root.history.replaceState(null, '', clean.href);
+      } catch (_) {}
+      openImportModal({
+        routeMode: true,
+        prefillCode: hash,
+        title: '確認匯入搬家紀錄',
+        message: '偵測到網址內含搬家紀錄，請確認來源可信後再點「確認並匯入此搬家紀錄」。不會覆寫既有自訂設定。'
+      });
       return;
     }
 

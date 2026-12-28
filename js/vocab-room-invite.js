@@ -169,6 +169,7 @@
       '<strong id="vcJoinInviteCode">----</strong>' +
     '</div>' +
     '<p class="vc-invite-dialog-sub">確認暱稱後，點一下就能直接連線開戰。</p>' +
+    '<p id="vcJoinRelayWarn" class="vc-invite-status" role="alert" style="background:#451a03;border:1px solid #d97706;color:#fde68a;border-radius:10px;padding:8px 10px;font-size:12px;margin:0 0 10px" hidden></p>' +
     '<label class="vc-join-label" for="vcInviteNickname">你的暱稱</label>' +
     '<input type="text" id="vcInviteNickname" maxlength="12" autocomplete="nickname" placeholder="輸入對戰暱稱">' +
     '<button type="button" class="vc-invite-primary vc-invite-full" id="vcInviteJoinBtn">立即加入對戰</button>' +
@@ -276,7 +277,9 @@
       temp.value = text;
       temp.setAttribute('readonly', '');
       temp.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
-      doc.body.append(temp);
+      const mount = doc.querySelector('dialog[open]') || doc.body;
+      mount.append(temp);
+      temp.focus({ preventScroll: true });
       temp.select();
       try { copied = doc.execCommand('copy') === true; } catch (_) {}
       temp.remove();
@@ -448,8 +451,17 @@
   // Friend Quick-Join Modal
   let inviteRoomCode = '';
   let inviteLandTracked = false;
+  function clearRoomQueryParam() {
+    try {
+      const u = new URL(root.location.href);
+      if (!u.searchParams.has('room')) return;
+      u.searchParams.delete('room');
+      root.history.replaceState(null, '', u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : '') + u.hash);
+    } catch (_) {}
+  }
   function openJoinInvite(code) {
     const normalized = String(code || '').normalize('NFKC').trim();
+    clearRoomQueryParam();
     if (!validCode(normalized)) {
       notify('無效的房號連結，請確認 4 位數字房號', 'warn');
       return false;
@@ -460,6 +472,24 @@
     $('vcJoinInviteCode').textContent = normalized;
     $('vcInviteNickname').value = $('playerNameInput')?.value || '';
     if ($('joinRoomCodeInput')) $('joinRoomCodeInput').value = normalized;
+    const relayWarn = $('vcJoinRelayWarn');
+    if (relayWarn) {
+      let host = '';
+      try {
+        const rp = new URLSearchParams(root.location.search).get('relay');
+        if (rp) {
+          const ru = new URL(rp);
+          if (['ws:', 'wss:'].includes(ru.protocol)) host = ru.host;
+        }
+      } catch (_) {}
+      if (host) {
+        relayWarn.textContent = '⚠️ 此邀請連結指定外部中繼伺服器：' + host + '，請確認房主可信後再加入。';
+        relayWarn.hidden = false;
+      } else {
+        relayWarn.textContent = '';
+        relayWarn.hidden = true;
+      }
+    }
     joinDialog.showModal();
     $('vcInviteJoinBtn').focus({ preventScroll: true });
     if (!inviteLandTracked) { inviteLandTracked = true; track('invite_land'); }
