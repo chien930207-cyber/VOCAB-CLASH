@@ -408,19 +408,20 @@
       '#vcMigrateOverlay:not([open]){display:none}',
       '#vcMigrateOverlay::backdrop{background:rgba(2,6,23,.72)}',
       '#vcMigrateCard{width:min(440px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;background:#0f172a;border:1px solid #164e63;border-radius:20px;padding:26px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55)}',
-      '#vcMigrateCard h2{margin:0 0 10px;font-size:20px;font-weight:800;color:#67e8f9}',
-      '#vcMigrateCard p{margin:0 0 14px;font-size:14px;line-height:1.7;color:#cbd5e1}',
-      '#vcMigCodeInput{width:100%;box-sizing:border-box;min-height:82px;margin:6px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid #334155;background:#020617;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.5;resize:vertical}',
-      '#vcMigStatus{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#451a03;border:1px solid #d97706;color:#fde68a;font-size:13px;line-height:1.6;text-align:left}',
+      '#vcMigrateCard h2{margin:0 0 10px;font-size:20px;font-weight:800;color:#67e8f9;text-wrap:balance;line-break:strict;overflow-wrap:break-word}',
+      '#vcMigrateCard p{margin:0 0 14px;font-size:14px;line-height:1.7;color:#cbd5e1;text-wrap:balance;line-break:strict;overflow-wrap:break-word}',
+      '#vcMigrateCard .vc-clause,#vcMigrateBanner .vc-clause{display:inline-block;max-width:100%}',
+      '#vcMigCodeInput{width:100%;box-sizing:border-box;min-height:82px;margin:6px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid #334155;background:#020617;color:#e2e8f0;font-family:ui-monospace,Consolas,monospace;font-size:12px;line-height:1.5;resize:vertical;overflow-wrap:anywhere}',
+      '#vcMigStatus{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#451a03;border:1px solid #d97706;color:#fde68a;font-size:13px;line-height:1.6;text-align:left;text-wrap:balance;line-break:strict;overflow-wrap:break-word}',
       '#vcMigStatus[hidden]{display:none}',
       '.vc-mig-actions{display:flex;flex-direction:column;gap:10px;margin-top:12px}',
       '.vc-mig-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:10px 16px;border-radius:12px;border:1px solid #334155;background:#1e293b;color:#f1f5f9;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none}',
       '.vc-mig-btn.primary{background:linear-gradient(90deg,#06b6d4,#3b82f6);border-color:transparent;color:#020617}',
       '.vc-mig-btn.ghost{background:transparent;color:#94a3b8;min-height:40px;font-size:13px}',
-      '.vc-mig-divider{margin:6px 0 2px;font-size:12px;color:#64748b}',
+      '.vc-mig-divider{margin:6px 0 2px;font-size:12px;color:#64748b;text-wrap:balance;line-break:strict;overflow-wrap:break-word}',
       '.vc-mig-spinner{width:36px;height:36px;margin:0 auto 16px;border:3px solid #1e293b;border-top-color:#22d3ee;border-radius:50%;animation:vcMigSpin .85s linear infinite}',
       '@keyframes vcMigSpin{to{transform:rotate(360deg)}}',
-      '#vcMigrateBanner{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9500;max-width:min(520px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:#083344;border:1px solid #22d3ee;color:#ecfeff;font-size:13px;line-height:1.5;box-shadow:0 14px 36px rgba(0,0,0,.45)}',
+      '#vcMigrateBanner{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9500;max-width:min(520px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:#083344;border:1px solid #22d3ee;color:#ecfeff;font-size:13px;line-height:1.5;box-shadow:0 14px 36px rgba(0,0,0,.45);text-wrap:balance;line-break:strict;overflow-wrap:break-word}',
       '#vcMigrateBanner button{flex-shrink:0;background:transparent;border:1px solid rgba(103,232,249,.45);color:#67e8f9;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer}'
     ].join('');
     doc.head.appendChild(style);
@@ -481,7 +482,11 @@
     title.id = 'vcMigTitle';
     title.textContent = options?.title || '匯入舊網址的單字紀錄';
     const desc = doc.createElement('p');
-    desc.textContent = options?.message || '貼上在舊 App 複製的「搬家代碼」，或選擇下載的 .json 紀錄檔；匯入會與現有紀錄安全合併。';
+    if (options?.message) {
+      desc.textContent = options.message;
+    } else {
+      desc.innerHTML = '<span class="vc-clause">貼上在舊 App 複製的「搬家代碼」，</span><span class="vc-clause">或選擇下載的 .json 紀錄檔；</span><span class="vc-clause">匯入會與現有紀錄安全合併。</span>';
+    }
 
     const statusEl = doc.createElement('div');
     statusEl.id = 'vcMigStatus';

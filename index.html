@@ -30,7 +30,7 @@
 <link rel="canonical" href="https://vocab-clash.pages.dev/">
 <!-- VOCABCLASH SOCIAL META END -->
 <style id="vocab-critical">html,body{margin:0;background:#060b20;color:#f3f8ff;color-scheme:dark}</style>
-<link rel="stylesheet" href="./css/vocab-clash.css?v=vc-r10">
+<link rel="stylesheet" href="./css/vocab-clash.css?v=vc-r11">
 
 
 <meta content="#060b20" name="theme-color"/>
@@ -260,7 +260,7 @@ try{
 </div><button class="vc-study-entry vd-study-entry" id="openWrongBookBtn" onclick="openWrongBook()" type="button"><span><i aria-hidden="true" class="fa-solid fa-book-open"></i><span class="vd-study-entry-title"><strong>我的單字庫</strong><span>收藏與錯題，一起複習</span></span></span><small id="wrongBookCount">待複習 0</small></button><details class="vc-bank-info" id="bankOverview"><summary><span>看看題庫有哪些內容</span></summary>
 <div class="vc-bank-body"><p>每局隨機出題，不重複考同一個詞條。</p>
 <div class="vc-bank-grid"><span>基礎 <strong>8,000 題</strong></span><span>中階 <strong>10,000 題</strong></span><span>進階 <strong>8,800 題</strong></span><span>高階 <strong>7,200 題</strong></span><span>片語 <strong>1,400 題</strong></span><span>流行語 <strong>600 題</strong></span><span>魔王 <strong>4,000 題</strong></span></div>
-<p class="vc-bank-note">共 10,000 個詞條、40,000 題，包含單字、片語與流行語。打亂選項不算新題；難度是遊戲分級，詞義以題目用法為準。</p></div></details></div>
+<p class="vc-bank-note"><span class="vc-clause">共 10,000 個詞條、40,000 題，</span><span class="vc-clause">包含單字、片語與流行語。</span><span class="vc-clause">打亂選項不算新題；</span><span class="vc-clause">難度是遊戲分級，詞義以題目用法為準。</span></p></div></details></div>
 
 <section class="vc-home-vocab" id="lobbyVocabulary" aria-labelledby="lobbyVocabularyTitle" aria-busy="true">
 <div class="vc-home-vocab-row"><div><h3 id="lobbyVocabularyTitle">累積單字量級距</h3><p id="lobbyVocabularyResult" class="vc-home-vocab-result">讀取中…</p></div>
@@ -472,12 +472,12 @@ try{
 </div>
 <div aria-describedby="overlayDescription" aria-labelledby="overlayTitle" aria-modal="true" class="vc-overlay hidden" id="connectionOverlay" role="alertdialog"><div><h3 id="overlayTitle">對戰暫停</h3><p id="overlayDescription"></p><button id="overlayExit" onclick="exitDisconnectedRoom()" type="button">返回大廳</button></div></div>
 <dialog aria-labelledby="settingsTitle" id="settingsDialog"><div class="vc-dialog-head"><h2 id="settingsTitle">設定 <span class="v2-settings-version">v2</span></h2><button aria-label="關閉設定" onclick="closeConnectionSettings()" type="button"><i aria-hidden="true" class="fa-solid fa-xmark"></i></button></div><div class="vc-dialog-body"><section aria-labelledby="feedbackSettingsTitle" class="vc-feedback-settings"><h4 id="feedbackSettingsTitle">聲音與震動</h4><p>調整後立即生效。</p>
-<label class="vc-pref-row" for="settingGameSound"><span><strong>遊戲聲音</strong><small>控制按鍵、答題與結算音效；背景音樂可另外關閉</small></span><input id="settingGameSound" onchange="updateFeedbackPreference('sound',this.checked)" role="switch" type="checkbox"/></label>
+<label class="vc-pref-row" for="settingGameSound"><span><strong>遊戲聲音</strong><small><span class="vc-clause">控制按鍵、答題與結算音效；</span><span class="vc-clause">背景音樂可另外關閉</span></small></span><input id="settingGameSound" onchange="updateFeedbackPreference('sound',this.checked)" role="switch" type="checkbox"/></label>
 <label class="vc-pref-row" for="settingCorrectSound"><span><strong>答對音效 </strong><small id="correctSoundHint"></small></span><input id="settingCorrectSound" onchange="updateFeedbackPreference('correct',this.checked)" role="switch" type="checkbox"/></label>
 <label class="vc-pref-row" for="settingHaptics"><span><strong>答對震動 </strong><small>答對時短暫震動</small></span><input id="settingHaptics" onchange="updateFeedbackPreference('haptics',this.checked)" role="switch" type="checkbox"/></label>
-<label class="vc-pref-row" for="studyAutoAudio"><span><strong>複習自動發音</strong><small>今日複習與翻卡：單字出現就發音；錯題再測則在作答後發音</small></span><input id="studyAutoAudio" type="checkbox" role="switch" checked></label><p id="hapticsSupportHint"></p><button class="vc-feedback-test" onclick="testAnswerFeedback()" type="button">測試音效與震動</button><p id="feedbackTestStatus" role="status"></p></section><section class="vc-battle-music-settings" aria-labelledby="battleMusicTitle">
+<label class="vc-pref-row" for="studyAutoAudio"><span><strong>複習自動發音</strong><small><span class="vc-clause">今日複習與翻卡：單字出現就發音；</span><span class="vc-clause">錯題再測則在作答後發音</span></small></span><input id="studyAutoAudio" type="checkbox" role="switch" checked></label><p id="hapticsSupportHint"></p><button class="vc-feedback-test" onclick="testAnswerFeedback()" type="button">測試音效與震動</button><p id="feedbackTestStatus" role="status"></p></section><section class="vc-battle-music-settings" aria-labelledby="battleMusicTitle">
 <h4 id="battleMusicTitle">對戰音樂 <span class="vc-new">NEW</span></h4>
-<label class="vc-pref-row" for="battleMusicEnabled"><span><strong>播放對戰音樂</strong><small>好友與 AI 對戰都會播放；每局一首，5 首輪流播放</small></span><input id="battleMusicEnabled" type="checkbox" role="switch" checked></label>
+<label class="vc-pref-row" for="battleMusicEnabled"><span><strong>播放對戰音樂</strong><small><span class="vc-clause">好友與 AI 對戰都會播放；</span><span class="vc-clause">每局一首，5 首輪流播放</span></small></span><input id="battleMusicEnabled" type="checkbox" role="switch" checked></label>
 <div class="vc-music-volume"><label for="battleMusicVolume">音樂音量</label><output id="battleMusicVolumeValue" for="battleMusicVolume">25%</output><input id="battleMusicVolume" type="range" min="0" max="100" step="1" value="25" aria-label="音樂音量"></div>
 <p id="battleMusicStatus" role="status" aria-live="polite">好友與 AI 對戰時播放</p><p class="vc-learn-note">提前載入音樂，進入對戰後播放，離開對戰即停止。</p>
 <details class="vc-music-credits"><summary>曲目與來源</summary><p>已移除舊合成備用曲，改用以下遊戲配樂。優先讀取本站音檔，缺檔時嘗試作者公開的線上音檔。</p><ol><li><a href="https://opengameart.org/content/hopeorchestral-battle-music" target="_blank" rel="noopener noreferrer">Hope</a>｜MintoDog</li><li><a href="https://opengameart.org/content/jrpg-epic-rock-battle-theme-1" target="_blank" rel="noopener noreferrer">JRPG Epic Rock Battle Theme #1</a>｜HydroGene</li><li><a href="https://opengameart.org/content/boss-battle-music" target="_blank" rel="noopener noreferrer">Epic Boss Battle</a>｜Juhani Junkala / SubspaceAudio</li><li><a href="https://opengameart.org/content/battle-theme-0" target="_blank" rel="noopener noreferrer">Battle Theme</a>｜Wolfgang_</li><li><a href="https://opengameart.org/content/the-final-battle" target="_blank" rel="noopener noreferrer">The Final Battle</a>｜skrjablin</li></ol><p>來源頁標示 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>。本次更新包未包含原曲檔案，線上播放可能受來源網站、網路或瀏覽器限制。正式使用請把原曲放到 music/battle-r2/。</p><p>每局固定一首，只在對戰中播放。使用瀏覽器播放器直接播放原曲，不需額外打包音樂。不改變旋律或速度。</p><p>線上音檔由 OpenGameArt 提供，讀取時會傳送一般網路請求資訊。作者與本遊戲沒有合作或代言關係。</p></details>
@@ -488,7 +488,7 @@ try{
 <details id="appInstallManual"><summary>安裝方式</summary><p id="appDisplayStatus" role="status"></p><p id="appInstallSteps"></p><p class="vc-engagement-note">安裝 App 不會自動備份學習紀錄，重要資料請另外匯出。</p><p hidden id="appInstallFeedback" role="status"></p><a hidden href="./" id="appOpenPage" rel="noopener noreferrer" target="_blank">開啟獨立遊戲頁面</a></details>
 <details hidden id="vcReminderTests"><summary>提醒測試</summary><p>每天累計使用第 5 分鐘新增 App，第 10 分鐘分享，各提醒一次。測試不影響當天紀錄。</p>
 <div class="vc-test-grid"><button type="button" id="vcTestShare">預覽分享提醒</button><button type="button" id="vcTestInstall">預覽安裝提醒</button><button type="button" id="vcTestDue">模擬到提醒時間</button><button type="button" id="vcTestReset">重播測試提醒</button></div>
-<p id="vcReminderClock" style="white-space:pre-line"></p><p id="vcReminderStorage"></p><div id="vcPreviewURLRow"><label for="vcTestURL">正式遊戲網址（本機預覽選填）</label><input type="url" inputmode="url" id="vcTestURL" autocomplete="url" spellcheck="false" placeholder="https://..." aria-describedby="vcReminderTestStatus"><button type="button" id="vcTestSaveURL">使用這個網址</button></div><p id="vcReminderTestStatus" role="status"></p></details></details><section id="vcMigrateSettings" aria-labelledby="vcMigrateHeading" style="border-top:1px solid var(--vd-line,#33445c);margin-top:20px;padding-top:20px"><h4 id="vcMigrateHeading" style="font-size:15px;font-weight:700;color:#eef3fc;margin:0 0 7px">匯入舊網址單字紀錄</h4><p style="margin:0 0 12px">從舊 GitHub 網址或舊 iPhone 主畫面 App 搬移錯題、作答紀錄與學習時間，會與現有紀錄安全合併。</p><button type="button" id="openMigrateImportBtn" class="vc-feedback-test" style="min-height:44px;font-weight:700">匯入舊網址紀錄</button></section><section id="vcFormatSettings" aria-labelledby="vcFormatHeading"><h4 id="vcFormatHeading">格式化網站資料</h4><p>清除這個瀏覽器的學習紀錄與設定，恢復初始狀態。</p><button type="button" id="resetAiHistoryBtn" aria-haspopup="dialog" aria-controls="vcFormatDialog" aria-label="格式化 VOCAB CLASH 所有本機資料">格式化</button><p id="vcFormatLock" role="status" hidden></p></section><button class="vc-primary" id="saveSettingsBtn" onclick="saveConnectionSettings()" type="button">完成</button></div></dialog>
+<p id="vcReminderClock" style="white-space:pre-line"></p><p id="vcReminderStorage"></p><div id="vcPreviewURLRow"><label for="vcTestURL">正式遊戲網址（本機預覽選填）</label><input type="url" inputmode="url" id="vcTestURL" autocomplete="url" spellcheck="false" placeholder="https://..." aria-describedby="vcReminderTestStatus"><button type="button" id="vcTestSaveURL">使用這個網址</button></div><p id="vcReminderTestStatus" role="status"></p></details></details><section id="vcMigrateSettings" aria-labelledby="vcMigrateHeading" style="border-top:1px solid var(--vd-line,#33445c);margin-top:20px;padding-top:20px"><h4 id="vcMigrateHeading" style="font-size:15px;font-weight:700;color:#eef3fc;margin:0 0 7px">匯入舊網址單字紀錄</h4><p style="margin:0 0 12px"><span class="vc-clause">從舊 GitHub 網址或舊 iPhone 主畫面 App</span><span class="vc-clause">搬移錯題、作答紀錄與學習時間，</span><span class="vc-clause">會與現有紀錄安全合併。</span></p><button type="button" id="openMigrateImportBtn" class="vc-feedback-test" style="min-height:44px;font-weight:700">匯入舊網址紀錄</button></section><section id="vcFormatSettings" aria-labelledby="vcFormatHeading"><h4 id="vcFormatHeading">格式化網站資料</h4><p><span class="vc-clause">清除這個瀏覽器的學習紀錄與設定，</span><span class="vc-clause">恢復初始狀態。</span></p><button type="button" id="resetAiHistoryBtn" aria-haspopup="dialog" aria-controls="vcFormatDialog" aria-label="格式化 VOCAB CLASH 所有本機資料">格式化</button><p id="vcFormatLock" role="status" hidden></p></section><button class="vc-primary" id="saveSettingsBtn" onclick="saveConnectionSettings()" type="button">完成</button></div></dialog>
 <dialog aria-describedby="leaveConfirmDesc" aria-labelledby="leaveConfirmTitle" id="leaveConfirmDialog"><h2 id="leaveConfirmTitle">確定離開對戰？</h2><p id="leaveConfirmDesc">離開後這局就會結束，不計勝負。</p><div><button id="cancelLeaveBtn" onclick="cancelLeaveToLobby()" type="button">繼續對戰</button><button id="confirmLeaveBtn" onclick="confirmLeaveToLobby()" type="button">返回大廳</button></div></dialog>
 <footer class="vc-footer">VOCAB CLASH<span>單字、片語與流行語</span></footer>
 <dialog aria-labelledby="wrongBookTitle" id="wrongBookDialog">
@@ -515,9 +515,9 @@ try{
 </div>
 </section>
 <details class="vc-study-backup" id="wrongBackupDetails"><summary>備份與儲存</summary>
-<p>單字和錯題存在你目前使用的瀏覽器。換裝置、瀏覽器或網址前，請先匯出備份。</p>
-<p>無痕模式、清除網站資料或瀏覽器限制，可能讓紀錄消失。請定期備份，尤其是在 Google Sites 或 Safari 使用時。</p>
-<p>備份包含收藏、錯題與學習紀錄。自己收藏的單字不會算成答錯。</p>
+<p><span class="vc-clause">單字和錯題存在你目前使用的瀏覽器。</span><span class="vc-clause">換裝置、瀏覽器或網址前，請先匯出備份。</span></p>
+<p><span class="vc-clause">無痕模式、清除網站資料或瀏覽器限制，</span><span class="vc-clause">可能讓紀錄消失。</span><span class="vc-clause">請定期備份，</span><span class="vc-clause">尤其是在 Google Sites 或 Safari 使用時。</span></p>
+<p><span class="vc-clause">備份包含收藏、錯題與學習紀錄。</span><span class="vc-clause">自己收藏的單字不會算成答錯。</span></p>
 <div class="vc-study-backup-actions"><button id="exportWrongBtn" type="button">匯出備份</button><button id="importWrongBtn" type="button">匯入備份</button><button id="showBackupTextBtn" type="button">文字備份</button></div>
 <input accept=".json,application/json" aria-label="選擇備份檔案匯入" hidden="" id="wrongImportFile" type="file"/>
 <div class="hidden" id="wrongTextArea"><label for="wrongBackupText">備份內容（JSON）</label><textarea id="wrongBackupText" placeholder="可貼上備份，或按「匯出備份」產生" rows="5" spellcheck="false"></textarea><div class="vc-study-backup-actions"><button id="copyWrongText" type="button">複製備份</button><button id="importWrongText" type="button">匯入文字備份</button></div></div>
@@ -1415,7 +1415,7 @@ function question(q){
 return Object.freeze({question,category,isSlang,knownEntry,chinesePrompt,posLabels});
 });
 </script>
-<script src="./js/vocab-lexicon.js?v=vc-r8"></script><script src="./js/vocab-analytics.js?v=vc-r10" defer></script><script src="./js/vocab-qr.js?v=vc-r8" defer></script><script src="./js/vocab-room-invite.js?v=vc-r10" defer></script><script src="./js/vocab-migrate.js?v=vc-r10" defer></script><script>
+<script src="./js/vocab-lexicon.js?v=vc-r8"></script><script src="./js/vocab-analytics.js?v=vc-r10" defer></script><script src="./js/vocab-qr.js?v=vc-r8" defer></script><script src="./js/vocab-room-invite.js?v=vc-r11" defer></script><script src="./js/vocab-migrate.js?v=vc-r11" defer></script><script>
 
 (function(root,factory){
  if(typeof module==='object'&&module.exports)module.exports=factory(require('./lexicon.generated'));
@@ -4170,7 +4170,7 @@ const reminderTimer=setInterval(tick,1000);sample();persist();displayChanged();u
 <dialog id="vcLibraryCoachDialog" aria-labelledby="vcLibraryCoachTitle" aria-describedby="vcLibraryCoachBody">
 <button type="button" id="vcLibraryCoachClose" aria-label="關閉提醒">&#215;</button>
 <h2 id="vcLibraryCoachTitle" tabindex="-1">玩完了，也來複習一下吧！</h2>
-<p id="vcLibraryCoachBody">你已完成 2 場對戰！答錯的單字會自動收錄，答對也能收藏。打開單字庫，聽發音、翻卡背誦，或把錯題再測一次。</p>
+<p id="vcLibraryCoachBody"><span class="vc-clause">你已完成 2 場對戰！</span><span class="vc-clause">答錯的單字會自動收錄，答對也能收藏。</span><span class="vc-clause">打開單字庫，聽發音、翻卡背誦，</span><span class="vc-clause">或把錯題再測一次。</span></p>
 <button type="button" id="vcLibraryCoachOpen">打開單字庫</button>
 <button type="button" id="vcLibraryCoachLater">先不要</button>
 </dialog>

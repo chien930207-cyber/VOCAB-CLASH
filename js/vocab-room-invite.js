@@ -168,13 +168,13 @@
       '<span>房號</span>' +
       '<strong id="vcJoinInviteCode">----</strong>' +
     '</div>' +
-    '<p class="vc-invite-dialog-sub">確認暱稱後，點一下就能直接連線開戰。</p>' +
+    '<p class="vc-invite-dialog-sub"><span class="vc-clause">確認暱稱後，</span><span class="vc-clause">點一下就能直接連線開戰。</span></p>' +
     '<p id="vcJoinRelayWarn" class="vc-invite-status" role="alert" style="background:#451a03;border:1px solid #d97706;color:#fde68a;border-radius:10px;padding:8px 10px;font-size:12px;margin:0 0 10px" hidden></p>' +
     '<label class="vc-join-label" for="vcInviteNickname">你的暱稱</label>' +
     '<input type="text" id="vcInviteNickname" maxlength="12" autocomplete="nickname" placeholder="輸入對戰暱稱">' +
     '<button type="button" class="vc-invite-primary vc-invite-full" id="vcInviteJoinBtn">立即加入對戰</button>' +
     '<button type="button" class="vc-invite-link-btn" id="vcInviteDismissBtn">先看大廳</button>' +
-    '<p class="vc-invite-dialog-sub" style="margin-top:10px;font-size:12px;opacity:.85">已裝桌面 App？直接打開 App 輸入上方房號加入，單字紀錄會繼續累積在同一處。</p>';
+    '<p class="vc-invite-dialog-sub" style="margin-top:10px;font-size:12px;opacity:.85"><span class="vc-clause">已裝桌面 App？</span><span class="vc-clause">直接打開 App 輸入上方房號加入，</span><span class="vc-clause">單字紀錄會繼續累積在同一處。</span></p>';
   doc.body.append(joinDialog);
 
   bindBackdropClose(shareDialog);
@@ -483,10 +483,19 @@
         }
       } catch (_) {}
       if (host) {
-        relayWarn.textContent = '⚠️ 此邀請連結指定外部中繼伺服器：' + host + '，請確認房主可信後再加入。';
+        const s1 = doc.createElement('span');
+        s1.className = 'vc-clause';
+        s1.textContent = '⚠️ 此邀請連結指定外部中繼伺服器：';
+        const s2 = doc.createElement('span');
+        s2.className = 'vc-clause';
+        s2.textContent = host + '，';
+        const s3 = doc.createElement('span');
+        s3.className = 'vc-clause';
+        s3.textContent = '請確認房主可信後再加入。';
+        relayWarn.replaceChildren(s1, s2, s3);
         relayWarn.hidden = false;
       } else {
-        relayWarn.textContent = '';
+        relayWarn.replaceChildren();
         relayWarn.hidden = true;
       }
     }

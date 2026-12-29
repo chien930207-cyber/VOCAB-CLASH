@@ -365,8 +365,11 @@ body[data-view="game"] .vc-footer,.vc-pref-row small:empty,#feedbackTestStatus:e
 #reviewOptions button.is-correct,#reviewOptions button.is-wrong{opacity:1}
 #wrongBookDialog button:focus-visible{outline:2px solid #22d3ee;outline-offset:3px}
 .font-gaming,.font-mono{font-family:var(--vd-display)}
-.vc-neon h1,.vc-neon h2,.vc-neon h3,.vc-neon h4{text-wrap:balance}
-.vc-neon p,.vc-neon small{text-wrap:pretty}
+.vc-neon h1,.vc-neon h2,.vc-neon h3,.vc-neon h4{text-wrap:balance;line-break:strict}
+.vc-neon p,.vc-neon small,.vc-neon li,.vc-neon .vc-wait-note,.vc-neon .vc-wait-range,.vc-neon .vc-rematch-hint,.vc-neon .vc-tour-demo-caption,.vc-neon .vc-footer{text-wrap:balance;line-break:strict;overflow-wrap:break-word}
+.vc-neon .vc-wrong-gloss,.vc-neon .vc-wrong-meaning,.vc-neon .vc-review-answer p{text-wrap:pretty;overflow-wrap:break-word}
+.vc-clause{display:inline-block;max-width:100%}
+.vc-keep{white-space:nowrap}
 .vc-neon summary,[role="button"]{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .vc-neon button:not(:disabled):active{transform:translateY(1px)}
 :is([role="button"],a,button,input,select,summary,textarea):focus-visible{outline:var(--vd-focus);outline-offset:4px}
@@ -679,7 +682,7 @@ body[data-view="game"] .vc-footer,.vc-pref-row small:empty,#feedbackTestStatus:e
 #tourClose{display:flex;align-items:center;justify-content:center;min-width:44px;width:44px;height:44px;min-height:44px;padding:0;font-size:26px;cursor:pointer}
 #tourCopy{overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;padding-right:3px}
 #tourTitle{font-size:21px;line-height:1.35;font-weight:700;margin:0 0 8px;outline:none}
-#tourDescription{font-size:15px;line-height:1.65;margin:0;text-wrap:pretty}
+#tourDescription{font-size:15px;line-height:1.65;margin:0;text-wrap:balance;line-break:strict}
 #tourPoints{font-size:13px;line-height:1.65;margin:8px 0 0}
 .vc-tour-nav{display:flex;justify-content:space-between;margin-top:14px;flex-shrink:0}
 .vc-tour-nav button{min-height:44px;padding:9px 16px;border:1px solid var(--vd-control);border-radius:9px;background:var(--vd-input);color:var(--vd-text);font-size:14px;font-weight:650;cursor:pointer}
@@ -1317,8 +1320,8 @@ body.vc-neon::before{content:'';position:fixed;inset:0;pointer-events:none;z-ind
 #vcFirstMatchDialog .vc-first-kicker{margin:0 38px 12px;color:var(--vd-cyan,#83e7df);font-size:12px;font-weight:650;letter-spacing:.08em}
 #vcFirstMatchTitle{margin:0 0 12px;font-size:27px;font-weight:750;line-height:1.4;letter-spacing:-.03em;text-wrap:balance}
 #vcFirstMatchTitle:focus{outline:none}
-#vcFirstMatchIntro{margin:0;font-size:16px;line-height:1.7;color:var(--vd-text,#f3f6fa);text-wrap:pretty;overflow-wrap:anywhere}
-#vcFirstMatchBenefit{max-width:28em;margin:14px auto 24px;font-size:14px;line-height:1.8;color:var(--vd-muted,#aab7c9);text-wrap:pretty;overflow-wrap:anywhere}
+#vcFirstMatchIntro{margin:0;font-size:16px;line-height:1.7;color:var(--vd-text,#f3f6fa);text-wrap:balance;line-break:strict;overflow-wrap:break-word}
+#vcFirstMatchBenefit{max-width:28em;margin:14px auto 24px;font-size:14px;line-height:1.8;color:var(--vd-muted,#aab7c9);text-wrap:balance;line-break:strict;overflow-wrap:break-word}
 #vcFirstMatchStart{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border:1px solid var(--vd-cyan,#83e7df);border-radius:11px;background:var(--vd-cyan,#83e7df);color:#102729;font-size:16px;font-weight:700;cursor:pointer;padding:12px 16px}
 #vcFirstMatchStart svg{width:18px;height:18px;flex-shrink:0}
 #vcFirstMatchLater{display:block;width:100%;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--vd-muted,#aab7c9);font-size:14px;margin:7px 0 0;padding:8px;cursor:pointer}
@@ -1342,7 +1345,7 @@ body[data-v2-motion="reduce"] #vcFirstMatchDialog[open]{animation:none}
 .vc-invite-btn:disabled,.vc-invite-primary:disabled{opacity:.55;cursor:not-allowed}
 .vc-invite-btn svg,.vc-invite-primary svg,.vc-share-line svg{width:18px;height:18px;flex:0 0 18px}
 .vc-invite-full{width:100%}
-.vc-invite-status{margin:10px 0 0;font-size:13px;line-height:1.5;color:#83e7df;text-align:center}
+.vc-invite-status{margin:10px 0 0;font-size:13px;line-height:1.5;color:#83e7df;text-align:center;text-wrap:balance;line-break:strict;overflow-wrap:break-word}
 .vc-invite-manual{box-sizing:border-box;display:block;width:100%;margin:10px 0 0;padding:10px 12px;min-height:44px;border-radius:10px;border:1px solid var(--vd-line,#375675);background:var(--vd-input,#080f27);color:var(--vd-text,#f3f8ff);font-size:14px}
 #vcRoomQrDialog,#vcRoomShareDialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(410px,calc(100vw - 24px));max-width:410px;max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--vd-line,#375675);border-radius:22px;background:linear-gradient(165deg,#152849 0%,#0d1a33 100%);color:var(--vd-text,#f3f8ff);box-shadow:0 28px 80px rgba(0,0,0,.62);overflow-y:auto;overscroll-behavior:contain}
 #vcJoinInviteDialog::backdrop,#vcRoomQrDialog::backdrop,#vcRoomShareDialog::backdrop{background:rgba(2,6,23,.74);backdrop-filter:blur(5px)}
@@ -1353,7 +1356,7 @@ body[data-v2-motion="reduce"] #vcFirstMatchDialog[open]{animation:none}
 .vc-invite-close:hover{background:rgba(117,192,255,.12);color:#fff}
 .vc-invite-close svg{width:20px;height:20px}
 .vc-invite-dialog-body{display:grid;gap:12px;padding:18px 20px 22px;text-align:center}
-.vc-invite-dialog-sub{margin:0;font-size:13px;line-height:1.65;color:var(--vd-muted,#b5c6e3)}
+.vc-invite-dialog-sub{margin:0;font-size:13px;line-height:1.65;color:var(--vd-muted,#b5c6e3);text-wrap:balance;line-break:strict;overflow-wrap:break-word}
 .vc-invite-preview{display:grid;gap:4px;padding:12px 14px;border-radius:12px;background:var(--vd-input,#080f27);border:1px solid rgba(117,192,255,.24);text-align:left}
 .vc-invite-preview strong{font-size:18px;font-weight:800;letter-spacing:.08em;color:#8cf1ff;font-variant-numeric:tabular-nums}
 .vc-invite-preview span{font-size:12px;color:var(--vd-muted,#b5c6e3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
