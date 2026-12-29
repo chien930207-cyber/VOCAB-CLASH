@@ -421,7 +421,7 @@
       }
 
       $('headline').innerHTML = '<span class="vc-clause">VOCAB CLASH</span> <span class="vc-clause">已搬家至新網址</span>';
-      $('subtext').innerHTML = '<span class="vc-clause">偵測到你在舊網址有單字紀錄，</span><span class="vc-clause">建議點擊下方按鈕一鍵帶去 <span class="vc-keep"><span class="dest">' + escapeHtml(targetHost) + '</span>。</span></span>';
+      $('subtext').innerHTML = '<span class="vc-clause">偵測到你在舊網址有單字紀錄，</span><span class="vc-clause">建議點擊下方按鈕一鍵帶去</span> <span class="vc-keep"><span class="dest">' + escapeHtml(targetHost) + '</span>。</span>';
       summary.innerHTML =
         '<div>偵測到本機舊紀錄：' + (parts.length ? parts.join('・') : '個人設定與偏好') + '</div>' +
         (stats.nickname ? '<span class="muted">玩家暱稱：' + escapeHtml(stats.nickname) + '</span>' : '');
